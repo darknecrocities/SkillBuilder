@@ -63,6 +63,19 @@ Start a task with the router, or stack skills directly:
 
 The router picks a playbook, mounts only the skills the task needs, and asks for runtime proof before it calls work done. More patterns are in the [prompting guide](docs/prompting-guide.md).
 
+### If the Claude desktop app says "A command takes file @-mentions but no other @-mentions, slash commands, links, or inline formatting"
+
+That message comes from the desktop app's message box, not from SkillBuilder. When a message starts with a slash command, the app sends only plain text and file `@` mentions after it. A second slash command, another kind of `@` mention, a link, or bold or code formatting makes it refuse the message.
+
+| Do | Avoid |
+|---|---|
+| One slash command per message: `/skillbuilder add rate limiting to the orders API` | Stacking: `/plan /full-scale-mode build a portfolio` |
+| Name other skills in words: `/skillbuilder use the qa and security skills on this` | A second `/qa` after the first command |
+| Plain text, plus `@file` mentions | Links, backticks, bold, or non-file `@` mentions after the command |
+| Start with plain text: `Use the research skill, then plan, then build...` | |
+
+`/skillbuilder` is the single entry point: it routes to the other skills for you, so stacking is rarely needed. Stacked prompts such as `/plan /qa this` still work in the terminal CLI and in Antigravity.
+
 ## The 51 skills in six categories
 
 | Category | Examples |

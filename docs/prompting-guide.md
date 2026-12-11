@@ -2,6 +2,18 @@
 
 [Back to the README](../README.md)
 
+## Prompting in the Claude desktop app
+
+The desktop app accepts only plain text and file `@` mentions after a leading slash command. Stacked prompts such as `/plan /full-scale-mode ...` in the strategies below are written for Antigravity and the terminal CLI. In the desktop app, send one command and name the rest in words:
+
+```text
+/skillbuilder plan first, then build a one-page black and white portfolio, and run the qa skill at the end
+```
+
+If you see "A command takes file @-mentions but no other @-mentions, slash commands, links, or inline formatting", remove the second slash command, any link, and any bold or code formatting from the message.
+
+---
+
 ## Live Demonstration: SkillBuilder in Action
 
 Experience the unedited engineering workflow of SkillBuilder operating inside **Google Antigravity** with **Gemini 3.8 Flash (High)**. This demonstration captures an autonomous agent diagnosing and remediating critical visual clipping, contrast defects, and layout regressions across a production portfolio application—complete with dynamic camera shifts, smooth punch-in zooms, 4-tier viewport audits, automated test suites, and 500-line limit checks.
