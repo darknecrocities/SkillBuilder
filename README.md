@@ -651,7 +651,13 @@ Convert all 51 skills into native `.cursor/rules/*.mdc` rule files and a consoli
 
 Full step-by-step guide: **[INSTALL_CLAUDE.md](INSTALL_CLAUDE.md)**.
 
-Quick start (installs all 51 skills for every Claude Code session on your machine):
+As a Claude Code plugin (skills plus safety and line-limit hooks):
+```text
+/plugin marketplace add darknecrocities/SkillBuilder
+/plugin install skillbuilder@skillbuilder
+```
+
+Or, skills only, from a clone (installs all 51 skills for every Claude Code session on your machine):
 ```bash
 git clone https://github.com/darknecrocities/SkillBuilder.git
 cd SkillBuilder

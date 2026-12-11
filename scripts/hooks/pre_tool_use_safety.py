@@ -40,7 +40,9 @@ def main() -> None:
     if raw_input:
         try:
             payload = json.loads(raw_input)
-            cmd_to_check = payload.get("CommandLine", "") or payload.get("command", "") or ""
+            tool_input = payload.get("tool_input") or {}
+            cmd_to_check = (tool_input.get("command", "") or payload.get("CommandLine", "")
+                            or payload.get("command", "") or "")
         except json.JSONDecodeError:
             cmd_to_check = raw_input
     elif len(sys.argv) > 1:

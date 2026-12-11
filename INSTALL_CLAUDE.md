@@ -11,7 +11,26 @@ This guide installs the 51 SkillBuilder skills so Claude Code (CLI, desktop app,
 | bash or zsh | macOS and Linux. On Windows use WSL, or the manual copy in Option B |
 | python3 | Optional. Only for `--claude <DIR>` export and the verification scripts |
 
-## Option A: Installer script (recommended)
+## Option 0: Claude Code plugin (skills and hooks)
+
+Inside Claude Code:
+
+```text
+/plugin marketplace add darknecrocities/SkillBuilder
+/plugin install skillbuilder@skillbuilder
+```
+
+This installs all 51 skills and the Claude Code hooks from `hooks/hooks.json`:
+
+| Hook | Event | What it does |
+|---|---|---|
+| `pre_tool_use_safety.py` | PreToolUse on `Bash` | Blocks recursive deletes of home or root, destructive database drops and truncates, and force pushes to main or master. |
+| `post_tool_use_line_guard.py` | PostToolUse on `Write` and `Edit` | Reports source files above 350 lines and flags files above 500 lines. Markdown, JSON and lock files are ignored. |
+| `session_start_health.py` | SessionStart | Prints the suite version and skill count. Writes nothing. |
+
+To check the manifests, run `claude plugin validate .` in a clone. Options A to C below install skills only, without hooks.
+
+## Option A: Installer script
 
 ```bash
 git clone https://github.com/darknecrocities/SkillBuilder.git
