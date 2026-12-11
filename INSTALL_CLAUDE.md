@@ -117,6 +117,8 @@ This removes only symlinks that point into your clone. To restore anything that 
 
 | Symptom | Fix |
 |---|---|
+| Skills are not in the `/` menu | Work down this list. 1) Run `/reload-skills`, or restart Claude Code (a session reads skills at start). 2) Plugin install: skills are namespaced, so type `/skillbuilder:qa`, not `/qa`. For short names use Option A. 3) Confirm each `~/.claude/skills/<name>/SKILL.md` resolves: `ls ~/.claude/skills/*/SKILL.md \| wc -l`. 4) Run `claude --debug` and search the log for `[names]` to see refused names. 5) Run `/doctor` to see the skill listing size. 6) Make sure the CLI is signed in (`claude auth status`) |
+| A start-up banner says "0 skills available" | An older hook counted real folders only and ignored symlinks. It is a counting bug, not a missing skill. Use the plugin hook or fix the old script to count `SKILL.md` files |
 | Skills are not listed | Restart Claude Code. Confirm `~/.claude/skills/<name>/SKILL.md` exists |
 | `No such file` through a symlink | The clone was moved or deleted. Re-run the installer from the new location |
 | Name clashes with another skill | The installer backs up the old folder first. Restore it from the `.bak` folder if you prefer it |
