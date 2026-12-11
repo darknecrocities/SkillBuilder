@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-log_decision_trail.py - DarkNecroStack Decision Trail Ledger (show-me-your-work).
+log_decision_trail.py - SkillBuilder Decision Trail Ledger (show-me-your-work).
 
 Records structured, auditable decision rows into .agents/memory/decision_trail.tsv
 for long, multi-phase, or autonomous engineering runs.
@@ -58,7 +58,7 @@ def read_trail(trail_path: Path, tail: int = 20) -> List[List[str]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Append or inspect DarkNecroStack TSV decision trail.")
+    parser = argparse.ArgumentParser(description="Append or inspect SkillBuilder TSV decision trail.")
     parser.add_argument("--trail", default=".agents/memory/decision_trail.tsv", help="Path to TSV file")
     parser.add_argument("--step", help="Workflow step or iteration label")
     parser.add_argument("--hypothesis", default="-", help="Hypothesis tested")

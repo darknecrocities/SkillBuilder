@@ -8,7 +8,7 @@
 
 Never dump unrelated platform instructions or massive doc walls into the prompt:
 1. **Skill Pruning**: On a web task, suppress `/mobile-ui`; on a mobile task, suppress `/web-ui` (`~1,850` tokens saved per turn).
-2. **File Pointers Over Inline Walls**: Pass `Read skills/darknecrostack/worker.md` and `src/routes/auth.ts#L40-95` to subagents rather than pasting 400 lines into the prompt.
+2. **File Pointers Over Inline Walls**: Pass `Read skills/skillbuilder/worker.md` and `src/routes/auth.ts#L40-95` to subagents rather than pasting 400 lines into the prompt.
 3. **Targeted Reads**: Search first (`rg -n`), then read bounded line windows (`150` lines) rather than ingesting entire files.
 
 ---

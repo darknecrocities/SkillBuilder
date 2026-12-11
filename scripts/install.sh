@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: install.sh
-# Purpose: Universal installer for DarkNecroStack across Antigravity, Cursor, Claude, Codex, Windsurf & Cline.
+# Purpose: Universal installer for SkillBuilder across Antigravity, Cursor, Claude, Codex, Windsurf & Cline.
 # Author: Arron Kian Parejas (@darknecrocities)
 # ==============================================================================
 
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GLOBAL_PLUGIN_DIR="${HOME}/.gemini/config/plugins/darknecrostack"
+GLOBAL_PLUGIN_DIR="${HOME}/.gemini/config/plugins/skillbuilder"
 LEGACY_PLUGIN_DIR="${HOME}/.gemini/config/plugins/skill-builder"
 
 show_help() {
   cat << EOF
-DarkNecroStack Multi-Platform Installer
+SkillBuilder Multi-Platform Installer
 
 Usage:
   ./install.sh [OPTIONS]
@@ -47,7 +47,7 @@ EOF
 }
 
 install_global() {
-  echo "=== Installing DarkNecroStack Globally for Antigravity ==="
+  echo "=== Installing SkillBuilder Globally for Antigravity ==="
   echo "Source: ${REPO_DIR}"
   echo "Target: ${GLOBAL_PLUGIN_DIR}"
 
@@ -69,16 +69,16 @@ install_global() {
     rm -f "${LEGACY_PLUGIN_DIR}"
     ln -s "${REPO_DIR}" "${LEGACY_PLUGIN_DIR}"
   fi
-  echo "[SUCCESS] DarkNecroStack installed globally at: ${GLOBAL_PLUGIN_DIR}"
+  echo "[SUCCESS] SkillBuilder installed globally at: ${GLOBAL_PLUGIN_DIR}"
   echo "All Antigravity sessions on this workstation will now load these skills."
 }
 
 install_claude_global() {
   local skills_dir="${HOME}/.claude/skills"
-  local backup_dir="${HOME}/.claude/skills.darknecrostack.bak"
+  local backup_dir="${HOME}/.claude/skills.skillbuilder.bak"
   local linked=0 backed_up=0 name target
 
-  echo "=== Installing DarkNecroStack for Claude Code ==="
+  echo "=== Installing SkillBuilder for Claude Code ==="
   echo "Source: ${REPO_DIR}/skills"
   echo "Target: ${skills_dir}"
   mkdir -p "${skills_dir}"
@@ -108,7 +108,7 @@ install_claude_global() {
   if [ "${backed_up}" -gt 0 ]; then
     echo "Backed up ${backed_up} existing skill folders to ${backup_dir}"
   fi
-  echo "Restart Claude Code, then type /darknecrostack to confirm."
+  echo "Restart Claude Code, then type /skillbuilder to confirm."
   echo "Optional: merge ${REPO_DIR}/CLAUDE.md into ~/.claude/CLAUDE.md for global rules (not done automatically)."
 }
 
@@ -116,7 +116,7 @@ uninstall_claude_global() {
   local skills_dir="${HOME}/.claude/skills"
   local removed=0 link dest
 
-  echo "=== Removing DarkNecroStack symlinks from ${skills_dir} ==="
+  echo "=== Removing SkillBuilder symlinks from ${skills_dir} ==="
   for link in "${skills_dir}"/*; do
     [ -L "${link}" ] || continue
     dest="$(readlink "${link}")"

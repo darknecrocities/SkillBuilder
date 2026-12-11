@@ -7,9 +7,9 @@
   ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═════╝  ╚═════╝ ╚═╝╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝
 ```
 
-# DarkNecroStack: Dynamic Agentic Engineering Ecosystem
+# SkillBuilder: Dynamic Agentic Engineering Ecosystem
 
-**DarkNecroStack (`darknecrostack` v4.1.0)** is a production-grade suite of **51 specialized Agent Skills** organized across **6 Engineering Categories**, a `pstack`-surpassing **Dynamic Trigger -> Action Router & Combo Resolver** (`/darknecrostack` + `worker.md` subagent rule propagation + 24 principles + 21 playbooks), **Computer Vision / VLM / Local LLM / Cross-Project AI Integration**, **Controlled A/B Testing & SRM Verification**, **2D Mascot & Rive (`.riv`) Motion Engineering**, **Brand/Logo & App Asset Pipelines**, distilled **MCP / Browser Media WASM / Local-First Data** skills, the **5-Stage Orchestration Lifecycle**, **Orchestration Memory**, **Multi-Tier Harness Engineering**, native Antigravity lifecycle hooks, and **59 automated verification suites**. Authored by **Arron Kian Parejas (@darknecrocities)**, it eliminates generic AI slop, decorative badges, boilerplate repetition, toy mock databases, and unverified claims across **Google Antigravity**, **Cursor**, **Claude Code**, **OpenAI Codex**, **Windsurf**, and **Cline**.
+**SkillBuilder (`skillbuilder` v4.1.0)** is a production-grade suite of **51 specialized Agent Skills** organized across **6 Engineering Categories**, a `pstack`-surpassing **Dynamic Trigger -> Action Router & Combo Resolver** (`/skillbuilder` + `worker.md` subagent rule propagation + 24 principles + 21 playbooks), **Computer Vision / VLM / Local LLM / Cross-Project AI Integration**, **Controlled A/B Testing & SRM Verification**, **2D Mascot & Rive (`.riv`) Motion Engineering**, **Brand/Logo & App Asset Pipelines**, distilled **MCP / Browser Media WASM / Local-First Data** skills, the **5-Stage Orchestration Lifecycle**, **Orchestration Memory**, **Multi-Tier Harness Engineering**, native Antigravity lifecycle hooks, and **59 automated verification suites**. Authored by **Arron Kian Parejas (@darknecrocities)**, it eliminates generic AI slop, decorative badges, boilerplate repetition, toy mock databases, and unverified claims across **Google Antigravity**, **Cursor**, **Claude Code**, **OpenAI Codex**, **Windsurf**, and **Cline**.
 
 <p align="center">
   <img src="assets/skillbuilder-workflow-animation.svg" alt="SkillBuilder Universal AI Workflow Animation" width="100%" />
@@ -37,7 +37,7 @@ SkillBuilder enforces an uncompromising engineering standard:
 | **Upgraded `/local-llm`** | Expanded to `vLLM`, `SGLang`, `Transformers.js` WebGPU, `q8_0` KV-cache, Flash Attention, and prefix caching | `SKILL.md` compressed **`1,723 -> 865` tokens (`-49.8%`)** while deferring `1,684` tokens (`66.1%` saved) + `LLM-005` `num_ctx` guard. |
 | **Upgraded `/testing` + `/qa` (A/B Testing)** | Full controlled A/B testing guide: deterministic SHA-256 bucketing, Sample Ratio Mismatch (`SRM`), sequential/CUPED, AI model evals | `testing/SKILL.md` compressed **`1,342 -> 807` tokens (`-39.9%`)** with `71.1%` deferred; `verify_ab_experiment.py` adds static audit + exact `--srm` & `--ztest` CLI. |
 | **Categorized Skill Combos** | 9 multi-skill recipes grouped into **6 Engineering Categories** (`combo-stacks.md` + `route_task.py --combo`) | Mounts only the exact multi-layer stack (`backend + frontend + CV/VLM/AI`) and prunes unrelated rules per turn (`61.3%` ecosystem-wide deferred savings across **205,732** tokens). |
-| **Dynamic Playbooks + `/mobile-ui`** | Added `pstack`-style `mobile-responsive.md` & `dynamic-platform-routing.md` shared by `/darknecrostack` + `/full-scale-mode` (`mobile`/`app`/`web`/`universal`/`ai-edge`) | Compresses `mobile-ui/SKILL.md` (`1,880 -> 888` tokens, `75.7%` saved) with iOS `AnyLayout`/`ViewThatFits` + Android `WindowSizeClass`/`FoldingFeature` specs & `MOB-004..006` audits. |
+| **Dynamic Playbooks + `/mobile-ui`** | Added `pstack`-style `mobile-responsive.md` & `dynamic-platform-routing.md` shared by `/skillbuilder` + `/full-scale-mode` (`mobile`/`app`/`web`/`universal`/`ai-edge`) | Compresses `mobile-ui/SKILL.md` (`1,880 -> 888` tokens, `75.7%` saved) with iOS `AnyLayout`/`ViewThatFits` + Android `WindowSizeClass`/`FoldingFeature` specs & `MOB-004..006` audits. |
 
 ---
 
@@ -466,7 +466,7 @@ flowchart LR
 Stack multiple skills into ready-to-run project bundles via `/` or `route_task.py --combo <preset>`, automatically pruning inapplicable client/infra skills to save tokens:
 
 ```bash
-python3 skills/darknecrostack/scripts/route_task.py --combo combo-cv-vlm-edge --path .
+python3 skills/skillbuilder/scripts/route_task.py --combo combo-cv-vlm-edge --path .
 ```
 
 | Category | Combo Preset | Stacked Skills | Pruned (Token Savings) | Best For |
@@ -485,13 +485,13 @@ python3 skills/darknecrostack/scripts/route_task.py --combo combo-cv-vlm-edge --
 
 ## The 51-Skill Master Reference Matrix (Categorized)
 
-Every skill is individually invokable via `/` in Antigravity or as `.mdc` rules in Cursor (`darknecrostack` acts as the dynamic front-door router), with deep manuals deferred to `references/` (`61.3%` ecosystem-wide context reduction):
+Every skill is individually invokable via `/` in Antigravity or as `.mdc` rules in Cursor (`skillbuilder` acts as the dynamic front-door router), with deep manuals deferred to `references/` (`61.3%` ecosystem-wide context reduction):
 
 ### Category 1: Core Routing, Orchestration & Meta-Engineering (11 Skills)
 
 | Command | Skill Name | Core Capabilities & Focus | Standalone CLI Tool | Primary Guardrail |
 | :--- | :--- | :--- | :--- | :--- |
-| `/darknecrostack` | **DarkNecroStack Router** | Trigger -> Action router, `--combo` stack resolver, `worker.md` subagent propagation, 24 principles, 21 playbooks, TSV trails. | `route_task.py` & `log_decision_trail.py` | Mandatory `worker.md` kickoff; 2-strike Attack-the-Premise; `[measured]` proof. |
+| `/skillbuilder` | **SkillBuilder Router** | Trigger -> Action router, `--combo` stack resolver, `worker.md` subagent propagation, 24 principles, 21 playbooks, TSV trails. | `route_task.py` & `log_decision_trail.py` | Mandatory `worker.md` kickoff; 2-strike Attack-the-Premise; `[measured]` proof. |
 | `/full-scale-mode` | **Full-Scale Mode** | 5-Stage Lifecycle (`Discover`->`Plan`->`Build`->`Verify/Loop`->`Release`), Orchestration Memory, 5-Tier Harness, Triad Cadence. | `verify_full_scale_orchestration.py`, `manage_orchestration_memory.py`, `orchestration_harness.py` | Strict 5-stage lifecycle, 5-tier harness convergence, bounded 3x loop. |
 | `/world-class-engineering` | **World-Class Engineering** | 6-Phase EOS lifecycle, multi-tiered maintainability matrix, and cognitive complexity ceilings (aliased with `/full-scale-mode`). | `check_source_line_limits.py` | Strict 500-line physical ceiling; `<=40` lines/func; `<=3` nesting levels. |
 | `/code-archaeology` | **Code Archaeology (`/how`, `/why`)** | Traces runtime execution, ownership, blast radius, and `git log`/ADR load-bearing invariants before editing. | `—` | Subsystem Brief required before unfamiliar edits. |
@@ -657,7 +657,7 @@ git clone https://github.com/darknecrocities/SkillBuilder.git
 cd SkillBuilder
 bash scripts/install.sh --claude-global
 ```
-Restart Claude Code, then type `/darknecrostack`. `git pull` later updates the skills in place.
+Restart Claude Code, then type `/skillbuilder`. `git pull` later updates the skills in place.
 
 To export only the guidelines into a single project as `CLAUDE.md`:
 ```bash
@@ -716,13 +716,13 @@ python3 skills/continuous-learning/scripts/record_learning.py --list
 
 ## Automated Verification Suites (59 Suites)
 
-DarkNecroStack includes a master test runner executing 59 independent verification suites:
+SkillBuilder includes a master test runner executing 59 independent verification suites:
 
 ```bash
 ./scripts/verify_all_skills.sh
 ```
 
-All 59 suites run and pass in under 3 seconds, including suites `49–59` covering `/darknecrostack` dynamic routing & combo presets, `2d-mascot-motion`, `brand-assets`, `mcp-engineering`, `browser-media-wasm`, `local-first-data`, `computer-vision`, `vlm-multimodal`, `ai-integration`, `testing` (A/B bucketing & SRM statistical gate), and `skill_linter.py --all --strict-depth --benchmark`:
+All 59 suites run and pass in under 3 seconds, including suites `49–59` covering `/skillbuilder` dynamic routing & combo presets, `2d-mascot-motion`, `brand-assets`, `mcp-engineering`, `browser-media-wasm`, `local-first-data`, `computer-vision`, `vlm-multimodal`, `ai-integration`, `testing` (A/B bucketing & SRM statistical gate), and `skill_linter.py --all --strict-depth --benchmark`:
 1. **500-Line Source File Policy**: Verifies all source files adhere to the 500-line ceiling.
 2. **World-Class Engineering Unit Tests**: Validates line-checking and EOS extraction logic.
 3. **Anti-AI-Slop Tests**: Validates badge, mock array, and obvious comment sanitization.
@@ -771,7 +771,7 @@ All 59 suites run and pass in under 3 seconds, including suites `49–59` coveri
 46. **SkillBuilder Quality & Token Efficiency Linter Tests**: Validates YAML frontmatter, link integrity, file line ceilings, anti-slop rules, and progressive disclosure token savings.
 47. **Orchestration Memory Subsystem Tests**: Validates session initialization, lifecycle state transitions, milestone progress tracking, and checkpoint persistence (`manage_orchestration_memory.py`).
 48. **Orchestration Evaluation Harness & Self-Healing Loop Tests**: Validates 5-tier evaluation suites, failure diagnostics, regression checks, and bounded loop convergence (`orchestration_harness.py`).
-49–54. **DarkNecroStack Router & Specialized Domain Suites**: Validates `route_task.py` + TSV decision trails, `2d-mascot-motion` (`.riv`/SVG), `brand-assets` squircles, `mcp-engineering` `realpath` sandboxing, `browser-media-wasm` ObjectURL/Worker cleanup, and `local-first-data` public/private boundaries.
+49–54. **SkillBuilder Router & Specialized Domain Suites**: Validates `route_task.py` + TSV decision trails, `2d-mascot-motion` (`.riv`/SVG), `brand-assets` squircles, `mcp-engineering` `realpath` sandboxing, `browser-media-wasm` ObjectURL/Worker cleanup, and `local-first-data` public/private boundaries.
 55. **Computer Vision Hygiene Tests**: Validates `maxsize=2` frame queues, `VideoCapture` release, EXIF normalization, headless checks, and ONNX providers (`verify_cv_hygiene.py`).
 56. **VLM & Multimodal Token Budgeting Tests**: Validates image downscaling before base64, video keyframe sampling, schema grounding, and timeouts (`verify_vlm_hygiene.py`).
 57. **Universal AI Integration Gateway Tests**: Validates env-driven provider config, `AI_PRIVACY_MODE` consent gates, and `AbortController` stream cleanup (`verify_ai_integration.py`).

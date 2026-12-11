@@ -4,7 +4,7 @@ skill_linter.py - Comprehensive Skill Quality, Depth & Anti-Boilerplate Auditor.
 
 Audits YAML frontmatter, link integrity, physical line limits, anti-slop compliance,
 reference density (--strict-depth), boilerplate repetition, and progressive-disclosure
-token savings across all DarkNecroStack skills.
+token savings across all SkillBuilder skills.
 """
 
 import argparse
@@ -184,7 +184,7 @@ def audit_all_skills(skills_dir: Path, strict_depth: bool = False) -> List[Dict[
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="DarkNecroStack Quality, Depth & Anti-Boilerplate Linter")
+    parser = argparse.ArgumentParser(description="SkillBuilder Quality, Depth & Anti-Boilerplate Linter")
     parser.add_argument("--skill", help="Audit a specific skill by folder name")
     parser.add_argument("--all", action="store_true", help="Audit all skills in the ecosystem")
     parser.add_argument("--benchmark", action="store_true", help="Display token efficiency benchmark metrics")
@@ -208,7 +208,7 @@ def main() -> None:
     passed_skills = sum(1 for r in reports if r["valid"])
     total_violations = sum(len(r["violations"]) for r in reports)
 
-    print(f"\n=== DarkNecroStack Quality & Token Linter ({passed_skills}/{total_skills} Passed) ===")
+    print(f"\n=== SkillBuilder Quality & Token Linter ({passed_skills}/{total_skills} Passed) ===")
     for r in reports:
         status = "[PASS]" if r["valid"] else "[FAIL]"
         bench = r["token_benchmark"]
@@ -235,7 +235,7 @@ def main() -> None:
     if total_violations > 0:
         print(f"\n[FAIL] Found {total_violations} skill violation(s).", file=sys.stderr)
         sys.exit(1)
-    print(f"\n[SUCCESS] All {total_skills} skills meet DarkNecroStack and Antigravity specifications!")
+    print(f"\n[SUCCESS] All {total_skills} skills meet SkillBuilder and Antigravity specifications!")
 
 
 if __name__ == "__main__":

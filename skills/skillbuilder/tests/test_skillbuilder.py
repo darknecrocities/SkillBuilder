@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for the DarkNecroStack dynamic router, decision trail, and core files."""
+"""Unit tests for the SkillBuilder dynamic router, decision trail, and core files."""
 
 import tempfile
 import unittest
@@ -13,12 +13,12 @@ import log_decision_trail  # noqa: E402
 import route_task  # noqa: E402
 
 
-class TestDarkNecroStack(unittest.TestCase):
+class TestSkillBuilder(unittest.TestCase):
     def setUp(self) -> None:
         self.repo_root = Path(__file__).resolve().parent.parent.parent.parent
 
     def test_worker_and_skill_exist(self) -> None:
-        skill_dir = self.repo_root / "skills" / "darknecrostack"
+        skill_dir = self.repo_root / "skills" / "skillbuilder"
         self.assertTrue((skill_dir / "SKILL.md").exists())
         self.assertTrue((skill_dir / "worker.md").exists())
         self.assertGreaterEqual(len(list((skill_dir / "principles").glob("*.md"))), 6)
@@ -29,7 +29,7 @@ class TestDarkNecroStack(unittest.TestCase):
             tmp_path = Path(tmp)
             (tmp_path / "package.json").write_text('{"name":"demo"}', encoding="utf-8")
             decision = route_task.route_prompt("Build a Rive .riv mascot and logo in Next.js", tmp_path)
-            self.assertEqual(decision["playbook"], "skills/darknecrostack/playbooks/visual-parity.md")
+            self.assertEqual(decision["playbook"], "skills/skillbuilder/playbooks/visual-parity.md")
             self.assertIn("2d-mascot-motion", decision["active_skills"])
             self.assertIn("brand-assets", decision["active_skills"])
             self.assertIn("web-ui", decision["active_skills"])
@@ -39,7 +39,7 @@ class TestDarkNecroStack(unittest.TestCase):
     def test_route_bug_fix_mounts_archaeology(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             decision = route_task.route_prompt("Fix regression crash on login endpoint", Path(tmp))
-            self.assertEqual(decision["playbook"], "skills/darknecrostack/playbooks/bug-fix.md")
+            self.assertEqual(decision["playbook"], "skills/skillbuilder/playbooks/bug-fix.md")
             self.assertIn("code-archaeology", decision["active_skills"])
             self.assertIn("prove-it-works", decision["active_skills"])
 
@@ -80,7 +80,7 @@ class TestDarkNecroStack(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             mob = route_task.route_prompt("Build a responsive adaptive tablet layout for iOS and Android", tmp_path)
-            self.assertEqual(mob["playbook"], "skills/darknecrostack/playbooks/mobile-responsive.md")
+            self.assertEqual(mob["playbook"], "skills/skillbuilder/playbooks/mobile-responsive.md")
             self.assertIn("mobile-ui", mob["active_skills"])
             self.assertIn("web-ui", mob["pruned_skills"])
 

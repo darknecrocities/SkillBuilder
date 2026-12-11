@@ -1,6 +1,6 @@
 {
-  "name": "darknecrostack",
-  "description": "DarkNecroStack Dynamic Engineering Ecosystem for Arron Kian Parejas (@darknecrocities): 51 modular skills covering Dynamic Trigger Routing (/darknecrostack), Categorized Combo Stacks, Computer Vision, VLM/Multimodal, Local LLM, Cross-Project AI Integration, A/B Testing & SRM Verification, worker.md Subagent Propagation, 2D Mascots (.riv), Brand Assets, MCP/WASM/Local-First Data, Full-Scale Orchestration, Security, and Git PRs.",
+  "name": "skillbuilder",
+  "description": "SkillBuilder Dynamic Engineering Ecosystem for Arron Kian Parejas (@darknecrocities): 51 modular skills covering Dynamic Trigger Routing (/skillbuilder), Categorized Combo Stacks, Computer Vision, VLM/Multimodal, Local LLM, Cross-Project AI Integration, A/B Testing & SRM Verification, worker.md Subagent Propagation, 2D Mascots (.riv), Brand Assets, MCP/WASM/Local-First Data, Full-Scale Orchestration, Security, and Git PRs.",
   "author": "Arron Kian Parejas (@darknecrocities)",
   "version": "4.1.0",
   "disabled": false

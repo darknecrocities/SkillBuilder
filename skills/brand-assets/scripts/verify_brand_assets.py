@@ -84,7 +84,7 @@ def main() -> int:
     violations = scan_assets(Path(args.path).resolve())
     print(f"=== Brand Assets & Vector Hygiene Audit: {args.path} ===")
     if not violations:
-        print("[PASS] All inspected brand assets comply with DarkNecroStack geometry standards.")
+        print("[PASS] All inspected brand assets comply with SkillBuilder geometry standards.")
         return 0
 
     for item in violations:

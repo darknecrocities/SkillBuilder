@@ -1,6 +1,6 @@
-# Installing DarkNecroStack for Claude
+# Installing SkillBuilder for Claude
 
-This guide installs the 51 DarkNecroStack skills so Claude Code (CLI, desktop app, or IDE extension) can load them. Claude discovers skills as folders containing a `SKILL.md` under `~/.claude/skills/` (all projects) or `<project>/.claude/skills/` (one project).
+This guide installs the 51 SkillBuilder skills so Claude Code (CLI, desktop app, or IDE extension) can load them. Claude discovers skills as folders containing a `SKILL.md` under `~/.claude/skills/` (all projects) or `<project>/.claude/skills/` (one project).
 
 ## Requirements
 
@@ -23,7 +23,7 @@ What it does:
 
 - Creates `~/.claude/skills/` if missing.
 - Symlinks each `skills/<name>` folder to `~/.claude/skills/<name>`.
-- If a real folder with the same name already exists, it moves it once into `~/.claude/skills.darknecrostack.bak/` (one backup slot, replaced on the next run that needs it). Folders with other names are never touched.
+- If a real folder with the same name already exists, it moves it once into `~/.claude/skills.skillbuilder.bak/` (one backup slot, replaced on the next run that needs it). Folders with other names are never touched.
 - Does not edit `~/.claude/CLAUDE.md`.
 
 Keep the cloned folder where it is. The symlinks point into it, so moving or deleting it breaks the skills.
@@ -61,16 +61,16 @@ bash scripts/install.sh --claude /path/to/project
 
 ## Optional: global rules
 
-The repo's `CLAUDE.md` holds the DarkNecroStack engineering rules. To apply them in every project, merge its contents into `~/.claude/CLAUDE.md`. Review it first, because it will shape how Claude works everywhere.
+The repo's `CLAUDE.md` holds the SkillBuilder engineering rules. To apply them in every project, merge its contents into `~/.claude/CLAUDE.md`. Review it first, because it will shape how Claude works everywhere.
 
 ## Verify
 
 ```bash
 ls ~/.claude/skills | wc -l          # 51 or more
-ls ~/.claude/skills/darknecrostack   # shows SKILL.md
+ls ~/.claude/skills/skillbuilder   # shows SKILL.md
 ```
 
-Restart Claude Code, then run `/darknecrostack` or `/anti-slop`. The skills should also appear in the available skills list.
+Restart Claude Code, then run `/skillbuilder` or `/anti-slop`. The skills should also appear in the available skills list.
 
 To run the repo's own checks from the clone:
 
@@ -92,7 +92,7 @@ Symlinked installs pick up changes immediately. Copied installs need Option B's 
 bash scripts/install.sh --claude-uninstall
 ```
 
-This removes only symlinks that point into your clone. To restore anything that was backed up, move folders from `~/.claude/skills.darknecrostack.bak/` back into `~/.claude/skills/`.
+This removes only symlinks that point into your clone. To restore anything that was backed up, move folders from `~/.claude/skills.skillbuilder.bak/` back into `~/.claude/skills/`.
 
 ## Troubleshooting
 

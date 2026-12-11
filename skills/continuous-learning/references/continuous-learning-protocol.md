@@ -20,4 +20,4 @@
 ---
 
 ## 3. Subagent Propagation Rule
-Because spawned subagents start with blank conversational memory, pass any relevant conventions from `.agents/learned_conventions.md` inside the subagent's brief alongside `Read <abs>/skills/darknecrostack/worker.md before anything else.`
+Because spawned subagents start with blank conversational memory, pass any relevant conventions from `.agents/learned_conventions.md` inside the subagent's brief alongside `Read <abs>/skills/skillbuilder/worker.md before anything else.`

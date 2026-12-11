@@ -7,7 +7,7 @@
 ## 1. Mandatory Subagent Kickoff Protocol
 
 Every subagent launched via `invoke_subagent` or `swarm` starts with an isolated context and **does not inherit slash-command skills**. Structure every brief identically:
-1. **Line 1**: `Read <abs-path>/skills/darknecrostack/worker.md before anything else.`
+1. **Line 1**: `Read <abs-path>/skills/skillbuilder/worker.md before anything else.`
 2. **Goal**: One sentence stating the user-facing outcome.
 3. **Owned Files**: Exact paths this worker may create/modify (zero overlap with sibling workers).
 4. **Forbidden Files / Guardrails**: Paths owned by other tracks + active `.agents/learned_conventions.md` rules.

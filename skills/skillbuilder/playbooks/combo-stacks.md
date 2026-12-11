@@ -25,5 +25,5 @@ Invoke a categorized multi-skill combo when a project spans multiple layers (e.g
 
 ## Usage
 ```bash
-python3 skills/darknecrostack/scripts/route_task.py --combo combo-cv-vlm-edge --path .
+python3 skills/skillbuilder/scripts/route_task.py --combo combo-cv-vlm-edge --path .
 ```

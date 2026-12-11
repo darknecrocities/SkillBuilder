@@ -48,7 +48,7 @@ This skill enforces strict runtime proof across code, UI, mascots, brand assets,
 
 For long or multi-phase tasks, record proof rows to `.agents/memory/decision_trail.tsv`:
 ```bash
-python3 skills/darknecrostack/scripts/log_decision_trail.py \
+python3 skills/skillbuilder/scripts/log_decision_trail.py \
   --step "verify-phase" \
   --hypothesis "All skills pass depth and anti-slop checks" \
   --action "python3 scripts/skill_linter.py --all --strict-depth" \

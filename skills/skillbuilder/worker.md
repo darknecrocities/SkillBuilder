@@ -1,4 +1,4 @@
-# DarkNecroStack Worker Bootstrap (`worker.md`)
+# SkillBuilder Worker Bootstrap (`worker.md`)
 
 > **MANDATORY SUBAGENT PREAMBLE**: Read this entire file before inspecting code, editing files, or running commands. Slash-command skills loaded by the parent agent do not automatically load inside spawned subagent contexts.
 
