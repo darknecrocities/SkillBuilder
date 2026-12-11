@@ -4,6 +4,7 @@
     "name": "Arron Kian Parejas",
     "url": "https://github.com/darknecrocities"
   },
+  "description": "SkillBuilder: 51 modular engineering skills and safety hooks for Claude Code.",
   "plugins": [
     {
       "name": "skillbuilder",

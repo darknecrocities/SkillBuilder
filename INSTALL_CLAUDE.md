@@ -28,7 +28,7 @@ This installs all 51 skills and the Claude Code hooks from `hooks/hooks.json`:
 | `post_tool_use_line_guard.py` | PostToolUse on `Write` and `Edit` | Reports source files above 350 lines and flags files above 500 lines. Markdown, JSON and lock files are ignored. |
 | `session_start_health.py` | SessionStart | Prints the suite version and skill count. Writes nothing. |
 
-To check the manifests, run `claude plugin validate .` in a clone. Options A to C below install skills only, without hooks.
+To check the manifests, run `claude plugin validate .` in a clone. It passes and lists 51 skills and 3 hooks. One warning is expected: Claude Code does not load the plugin's root `CLAUDE.md`, so the engineering rules in it apply only if you merge them yourself (see "Optional: global rules" below). Options A to C below install skills only, without hooks.
 
 ## Option A: Installer script
 

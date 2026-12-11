@@ -126,13 +126,13 @@ Per skill (proposed targets, to be tuned after the first wave):
 - With-skill result is not worse than without-skill on the output cases. If it is, do not ship the expansion.
 - All referenced commands run; scripts have tests.
 
-Per wave: `scripts/verify_all_skills.sh` passes, `claude plugin validate . --strict` passes, total token count within budget.
+Per wave: `scripts/verify_all_skills.sh` passes, `claude plugin validate .` passes (it currently reports one expected warning about the root `CLAUDE.md`, so `--strict` would fail until that file moves), total token count within budget.
 
 Metrics to track: trigger precision and recall, tokens per activation, with/without delta, linter and suite pass rate, review rework on pilot repositories.
 
 ## 7. CI gates
 
-Free, on every pull request: `claude plugin validate --strict`; frontmatter and description lint (length, "Use when", "Not for"); line and token budgets; link check and orphan-reference check; duplicate-rule check across skills; freshness check (`last_reviewed` older than 90 days for fast-moving skills); evals present for changed skills; the existing 59 verification suites; hook unit tests.
+Free, on every pull request: `claude plugin validate .` (use `--profile directory` once a license and icon exist); frontmatter and description lint (length, "Use when", "Not for"); line and token budgets; link check and orphan-reference check; duplicate-rule check across skills; freshness check (`last_reviewed` older than 90 days for fast-moving skills); evals present for changed skills; the existing 59 verification suites; hook unit tests.
 
 Paid, nightly: pinned-model eval run; trigger sweep; with/without delta; cross-model run; token regression. `claude plugin eval` (runs each case three times with and without the plugin) is documented as early access, so confirm it works on your account before building on it.
 
@@ -229,7 +229,8 @@ Decisions for the owner:
 2. **`worker.md` line-1 rule.** Claude Code subagents already receive `CLAUDE.md` and can preload skills. Keep the rule everywhere, or only where a subagent type does not inherit it?
 3. **antigravity-automation.** Keep inside the Claude plugin, or move it to an Antigravity-only distribution?
 4. **Hard 500-line ceiling.** Define exclusions for generated or vendored code.
-5. **Global `CLAUDE.md`.** The repo `CLAUDE.md` duplicates much of the skill text. Decide which side owns each rule.
+5. **Global `CLAUDE.md`.** The repo `CLAUDE.md` duplicates much of the skill text. Decide which side owns each rule. The validator also reports that a plugin's root `CLAUDE.md` is never loaded, so its rules reach users only through skills or a manual merge.
+6. **License and icon.** The repo has no `LICENSE` file and `plugin.json` has no `license`. `claude plugin validate` (directory checks) says the plugin directory refuses a submission without one, and it also wants a square PNG icon, 512 to 2048 px. Choosing a license is the owner's decision.
 
 Unverified items to resolve before editing (from the research files): Container Registry shutdown date; current `hashicorp/google` provider major; Firestore batch limit and PITR; EKS Pod Identity vs IRSA; S3 default-encryption wording; Supabase env var names and `verify_jwt`; whether Dockerfile `HEALTHCHECK` is ignored on Cloud Run; current Gemini model ids and deprecation dates (page snapshots disagreed); Qwen3-VL token and coordinate conventions; OWASP 2025 identifiers and release date; OTel GenAI conventions; WCAG 2.2 target-size wording; NIST 800-63B-4; IETF RateLimit header; mutation-score thresholds; Playwright and Vitest exact versions (secondary sources only); DuckDB 2.0 details (search summary only); cross-document View Transitions support; Material Large and Extra-large thresholds; dotLottie 2.0; Zod 4 error API; `claude plugin eval` availability.
 
