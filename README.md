@@ -7,7 +7,7 @@
   ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═════╝  ╚═════╝ ╚═╝╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝
 ```
 
-# DarkNecroStack (formerly SkillBuilder): Dynamic Agentic Engineering Ecosystem
+# DarkNecroStack: Dynamic Agentic Engineering Ecosystem
 
 **DarkNecroStack (`darknecrostack` v4.1.0)** is a production-grade suite of **51 specialized Agent Skills** organized across **6 Engineering Categories**, a `pstack`-surpassing **Dynamic Trigger -> Action Router & Combo Resolver** (`/darknecrostack` + `worker.md` subagent rule propagation + 24 principles + 21 playbooks), **Computer Vision / VLM / Local LLM / Cross-Project AI Integration**, **Controlled A/B Testing & SRM Verification**, **2D Mascot & Rive (`.riv`) Motion Engineering**, **Brand/Logo & App Asset Pipelines**, distilled **MCP / Browser Media WASM / Local-First Data** skills, the **5-Stage Orchestration Lifecycle**, **Orchestration Memory**, **Multi-Tier Harness Engineering**, native Antigravity lifecycle hooks, and **59 automated verification suites**. Authored by **Arron Kian Parejas (@darknecrocities)**, it eliminates generic AI slop, decorative badges, boilerplate repetition, toy mock databases, and unverified claims across **Google Antigravity**, **Cursor**, **Claude Code**, **OpenAI Codex**, **Windsurf**, and **Cline**.
 
@@ -649,7 +649,17 @@ Convert all 51 skills into native `.cursor/rules/*.mdc` rule files and a consoli
 
 ### Option 3: Anthropic Claude Code & Claude Desktop
 
-Export guidelines into `CLAUDE.md`:
+Full step-by-step guide: **[INSTALL_CLAUDE.md](INSTALL_CLAUDE.md)**.
+
+Quick start (installs all 51 skills for every Claude Code session on your machine):
+```bash
+git clone https://github.com/darknecrocities/SkillBuilder.git
+cd SkillBuilder
+bash scripts/install.sh --claude-global
+```
+Restart Claude Code, then type `/darknecrostack`. `git pull` later updates the skills in place.
+
+To export only the guidelines into a single project as `CLAUDE.md`:
 ```bash
 ./scripts/install.sh --claude /path/to/my-claude-project
 ```

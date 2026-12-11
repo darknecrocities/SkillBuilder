@@ -1,6 +1,6 @@
 # Universal Google Antigravity Integration Guide
 
-This guide provides instructions for integrating **DarkNecroStack (`darknecrostack`, formerly SkillBuilder)** into **Google Antigravity** on any machine. It enables software teams and individual developers to equip their AI coding agents with dynamic playbook routing, `worker.md` subagent propagation, anti-slop UI/2D mascot (`.riv`) craftsmanship, brand asset pipelines, MCP/browser-media/local-first patterns, and automated QA verification.
+This guide provides instructions for integrating **DarkNecroStack (`darknecrostack`)** into **Google Antigravity** on any machine. It enables software teams and individual developers to equip their AI coding agents with dynamic playbook routing, `worker.md` subagent propagation, anti-slop UI/2D mascot (`.riv`) craftsmanship, brand asset pipelines, MCP/browser-media/local-first patterns, and automated QA verification.
 
 ---
 
