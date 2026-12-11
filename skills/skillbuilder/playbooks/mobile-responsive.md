@@ -3,7 +3,7 @@
 Use when building, fixing, or reviewing responsive iOS (SwiftUI/UIKit), Android (Jetpack Compose/M3), React Native, or Flutter layouts across phones, foldables, tablets, Split View, and orientation changes.
 
 ## Steps
-1. **Prune Opposite Platform (PDS)**: Mount `/mobile-ui` and prune `/web-ui` (`~1,850` tokens saved). If spawning subagents, Line 1 MUST read `skills/darknecrostack/worker.md`.
+1. **Prune Opposite Platform (PDS)**: Mount `/mobile-ui` and prune `/web-ui` (`~1,850` tokens saved). If spawning subagents, Line 1 MUST read `skills/skillbuilder/worker.md`.
 2. **Lock the 3 Window Classes Before Writing Views**: Size strictly from active container/window bounds—never `UIScreen.main.bounds`, module-scope `Dimensions.get("window")`, `MediaQuery.of(context).size`, hardcoded phone widths (`375`, `390`, `414`, `430`), or portrait-only locks:
    - **Compact (`< 600 dp/pt`)**: Single-column vertical stack, bottom tab/navigation bar, modal bottom sheets.
    - **Medium (`600–839 dp/pt`)**: `NavigationRail` / 2-column adaptive grid (`160–200pt` min card width), foldable hinge awareness.

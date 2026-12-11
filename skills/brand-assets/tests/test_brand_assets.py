@@ -23,7 +23,7 @@ class TestBrandAssets(unittest.TestCase):
 
     def test_generated_squircle_kit_passes_audit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            created = generate_svg_squircle_kit.generate_kit(Path(tmp), title="DarkNecro")
+            created = generate_svg_squircle_kit.generate_kit(Path(tmp), title="SkillBuilder")
             self.assertEqual(len(created), 4)
             violations = verify_brand_assets.scan_assets(Path(tmp))
             self.assertEqual(violations, [])

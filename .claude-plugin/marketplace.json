@@ -1,0 +1,16 @@
+{
+  "name": "skillbuilder",
+  "owner": {
+    "name": "Arron Kian Parejas",
+    "url": "https://github.com/darknecrocities"
+  },
+  "description": "SkillBuilder: 51 modular engineering skills and safety hooks for Claude Code.",
+  "plugins": [
+    {
+      "name": "skillbuilder",
+      "source": ".",
+      "description": "51 modular engineering skills for Claude Code with a trigger-to-action router, safety hook and line-limit guard.",
+      "version": "4.1.0"
+    }
+  ]
+}

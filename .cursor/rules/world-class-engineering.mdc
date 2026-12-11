@@ -39,11 +39,11 @@ Consult the specialized references and reusable templates for detailed execution
 
 ## 1.5 The 51 Modular Engineering Skills (`/`)
 
-The DarkNecroStack ecosystem decomposes into 51 focused, synchronized skills directly callable via `/` (see [`/darknecrostack`](../darknecrostack/SKILL.md) for dynamic routing and [`/full-scale-mode`](../full-scale-mode/SKILL.md) for the complete 51-skill execution matrix):
+The SkillBuilder ecosystem decomposes into 51 focused, synchronized skills directly callable via `/` (see [`/skillbuilder`](../skillbuilder/SKILL.md) for dynamic routing and [`/full-scale-mode`](../full-scale-mode/SKILL.md) for the complete 51-skill execution matrix):
 
 | Command | Skill Name | Scope & Core Responsibility |
 | :--- | :--- | :--- |
-| `/darknecrostack` | **DarkNecroStack Router** | Dynamic Trigger -> Action router, `worker.md` subagent propagation, 24 principles, 18 playbooks. |
+| `/skillbuilder` | **SkillBuilder Router** | Dynamic Trigger -> Action router, `worker.md` subagent propagation, 24 principles, 18 playbooks. |
 | `/code-archaeology` | **Code Archaeology (`/how`, `/why`)** | Traces execution paths, ownership, and git/ADR load-bearing quirks before editing. |
 | `/architect` | **Interface-First Architect** | Locks data shapes, schemas, state machines, and `<500`-line boundaries before code bodies. |
 | `/arena` | **Parallel Candidate Arena** | Explores 2–3 orthogonal prototypes, scores on weighted rubric, grafts winning traits cleanly. |

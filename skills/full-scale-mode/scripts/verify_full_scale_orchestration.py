@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Set
 REQUIRED_SKILLS: Set[str] = {
     "2d-mascot-motion", "3d", "ai", "ai-integration", "anti-slop", "antigravity-automation", "api-design", "architect",
     "arena", "aws", "backend", "brand-assets", "browser-media-wasm", "code-archaeology", "computer-vision",
-    "continuous-learning", "darknecrostack", "data-pipelines", "database", "devops", "firebase",
+    "continuous-learning", "skillbuilder", "data-pipelines", "database", "devops", "firebase",
     "frontend", "full-scale-mode", "fullstack", "gcp", "git-workflow", "i18n", "interrogate",
     "local-first-data", "local-llm", "mcp-engineering", "mobile-ui", "observability",
     "performance", "production-etiquette", "project-skills", "prompt-polish", "prove-it-works",
@@ -208,26 +208,26 @@ def analyze_skill_resonance(repo_root: Path, target_platform: str = "auto") -> D
         activated_skills.add("mobile-ui")
         activated_skills.discard("web-ui")
         pruned_skills.add("web-ui")
-        recommended_playbook = "skills/darknecrostack/playbooks/mobile-responsive.md"
+        recommended_playbook = "skills/skillbuilder/playbooks/mobile-responsive.md"
     elif platform == "app":
         activated_skills.update(["frontend", "local-first-data", "browser-media-wasm"])
         activated_skills.discard("mobile-ui")
         pruned_skills.add("mobile-ui")
-        recommended_playbook = "skills/darknecrostack/playbooks/dynamic-platform-routing.md"
+        recommended_playbook = "skills/skillbuilder/playbooks/dynamic-platform-routing.md"
     elif platform == "web":
         activated_skills.add("web-ui")
         activated_skills.discard("mobile-ui")
         pruned_skills.add("mobile-ui")
-        recommended_playbook = "skills/darknecrostack/playbooks/visual-parity.md"
+        recommended_playbook = "skills/skillbuilder/playbooks/visual-parity.md"
     else:  # universal or auto
         if has_mobile_files:
             activated_skills.add("mobile-ui")
         if has_web_files:
             activated_skills.add("web-ui")
         recommended_playbook = (
-            "skills/darknecrostack/playbooks/dynamic-platform-routing.md"
+            "skills/skillbuilder/playbooks/dynamic-platform-routing.md"
             if platform == "universal"
-            else "skills/darknecrostack/playbooks/feature.md"
+            else "skills/skillbuilder/playbooks/feature.md"
         )
 
     token_quota_saved = len(pruned_skills) * 1850
@@ -373,7 +373,7 @@ def main() -> int:
         print(f"Verified Skills in Registry: {len(REQUIRED_SKILLS)} required skills")
         if args.asr:
             print(f"Platform Domain Specialization: Target = [{asr_data['platform_target'].upper()}]")
-            print(f"Recommended Playbook (DarkNecroStack): {asr_data['recommended_playbook']}")
+            print(f"Recommended Playbook (SkillBuilder): {asr_data['recommended_playbook']}")
             print(f"Autonomous Skill Resonance (ASR): Activated {asr_data['resonant_skills_count']} skills:")
             for s in asr_data['resonant_skills']:
                 print(f"  • /{s}")

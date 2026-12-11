@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: verify_all_skills.sh
-# Purpose: Master test runner for all 51 DarkNecroStack skills & 59 verification suites.
+# Purpose: Master test runner for all 51 SkillBuilder skills & 59 verification suites.
 # Author: Arron Kian Parejas (@darknecrocities)
 # ==============================================================================
 
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-echo "=== Running DarkNecroStack Master 59-Suite Verification Runner ==="
+echo "=== Running SkillBuilder Master 59-Suite Verification Runner ==="
 echo "Repository: ${REPO_DIR}"
 echo ""
 
@@ -253,9 +253,9 @@ echo "[48/55] Running Orchestration Evaluation Harness & Self-Healing Loop tests
 python3 "${REPO_DIR}/skills/full-scale-mode/tests/test_orchestration_harness.py"
 echo ""
 
-# 49. DarkNecroStack Dynamic Router & Decision Trail Tests
-echo "[49/55] Running DarkNecroStack dynamic router & TSV trail tests..."
-python3 "${REPO_DIR}/skills/darknecrostack/tests/test_darknecrostack.py"
+# 49. SkillBuilder Dynamic Router & Decision Trail Tests
+echo "[49/55] Running SkillBuilder dynamic router & TSV trail tests..."
+python3 "${REPO_DIR}/skills/skillbuilder/tests/test_skillbuilder.py"
 echo ""
 
 # 50. 2D Mascot & Vector Motion (.riv / SVG) Tests
@@ -304,10 +304,10 @@ python3 "${REPO_DIR}/skills/testing/tests/test_verify_ab_experiment.py"
 echo ""
 
 # 59. Full Ecosystem Strict Depth & Anti-Boilerplate Lint
-echo "[59/59] Running DarkNecroStack strict-depth & anti-boilerplate linter across all 51 skills..."
+echo "[59/59] Running SkillBuilder strict-depth & anti-boilerplate linter across all 51 skills..."
 python3 "${REPO_DIR}/scripts/skill_linter.py" --all --strict-depth --benchmark
 echo ""
 
 echo "=========================================================="
-echo "[SUCCESS] ALL 59 DARKNECROSTACK VERIFICATION SUITES PASSED!"
+echo "[SUCCESS] ALL 59 SKILLBUILDER VERIFICATION SUITES PASSED!"
 echo "=========================================================="

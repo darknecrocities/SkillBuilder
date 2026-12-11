@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Script: install.sh
-# Purpose: Universal installer for DarkNecroStack across Antigravity, Cursor, Claude, Codex, Windsurf & Cline.
+# Purpose: Universal installer for SkillBuilder across Antigravity, Cursor, Claude, Codex, Windsurf & Cline.
 # Author: Arron Kian Parejas (@darknecrocities)
 # ==============================================================================
 
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GLOBAL_PLUGIN_DIR="${HOME}/.gemini/config/plugins/darknecrostack"
+GLOBAL_PLUGIN_DIR="${HOME}/.gemini/config/plugins/skillbuilder"
 LEGACY_PLUGIN_DIR="${HOME}/.gemini/config/plugins/skill-builder"
 
 show_help() {
   cat << EOF
-DarkNecroStack Multi-Platform Installer
+SkillBuilder Multi-Platform Installer
 
 Usage:
   ./install.sh [OPTIONS]
@@ -21,6 +21,10 @@ Usage:
 Antigravity Options:
   --global, -g         Install globally for all Antigravity projects (via symlink)
   --project, -p <DIR>  Install into a specific project directory (.agents/ + AGENTS.md)
+
+Claude Code Options:
+  --claude-global      Link all skills into ~/.claude/skills (live symlinks; git pull updates them)
+  --claude-uninstall   Remove only the ~/.claude/skills symlinks that point into this repo
 
 Multi-Platform Export Options:
   --cursor <DIR>       Export Cursor rules (.cursor/rules/*.mdc + .cursorrules)
@@ -34,6 +38,7 @@ General:
   --help, -h           Show this help message
 
 Examples:
+  ./install.sh --claude-global
   ./install.sh --global
   ./install.sh --project /path/to/my-project
   ./install.sh --cursor /path/to/cursor-repo
@@ -42,7 +47,7 @@ EOF
 }
 
 install_global() {
-  echo "=== Installing DarkNecroStack Globally for Antigravity ==="
+  echo "=== Installing SkillBuilder Globally for Antigravity ==="
   echo "Source: ${REPO_DIR}"
   echo "Target: ${GLOBAL_PLUGIN_DIR}"
 
@@ -64,8 +69,65 @@ install_global() {
     rm -f "${LEGACY_PLUGIN_DIR}"
     ln -s "${REPO_DIR}" "${LEGACY_PLUGIN_DIR}"
   fi
-  echo "[SUCCESS] DarkNecroStack installed globally at: ${GLOBAL_PLUGIN_DIR}"
+  echo "[SUCCESS] SkillBuilder installed globally at: ${GLOBAL_PLUGIN_DIR}"
   echo "All Antigravity sessions on this workstation will now load these skills."
+}
+
+install_claude_global() {
+  local skills_dir="${HOME}/.claude/skills"
+  local backup_dir="${HOME}/.claude/skills.skillbuilder.bak"
+  local linked=0 backed_up=0 name target
+
+  echo "=== Installing SkillBuilder for Claude Code ==="
+  echo "Source: ${REPO_DIR}/skills"
+  echo "Target: ${skills_dir}"
+  mkdir -p "${skills_dir}"
+
+  for src in "${REPO_DIR}/skills/"*/; do
+    [ -f "${src}SKILL.md" ] || continue
+    name="$(basename "${src}")"
+    target="${skills_dir}/${name}"
+
+    if [ -L "${target}" ]; then
+      rm -f "${target}"
+    elif [ -e "${target}" ]; then
+      # Single backup slot: wiped only on the first real-directory backup of this run.
+      if [ "${backed_up}" -eq 0 ]; then
+        rm -rf "${backup_dir}"
+        mkdir -p "${backup_dir}"
+      fi
+      mv "${target}" "${backup_dir}/${name}"
+      backed_up=$((backed_up + 1))
+    fi
+
+    ln -s "${src%/}" "${target}"
+    linked=$((linked + 1))
+  done
+
+  echo "[SUCCESS] Linked ${linked} skills into ${skills_dir}"
+  if [ "${backed_up}" -gt 0 ]; then
+    echo "Backed up ${backed_up} existing skill folders to ${backup_dir}"
+  fi
+  echo "Restart Claude Code, then type /skillbuilder to confirm."
+  echo "Optional: merge ${REPO_DIR}/CLAUDE.md into ~/.claude/CLAUDE.md for global rules (not done automatically)."
+}
+
+uninstall_claude_global() {
+  local skills_dir="${HOME}/.claude/skills"
+  local removed=0 link dest
+
+  echo "=== Removing SkillBuilder symlinks from ${skills_dir} ==="
+  for link in "${skills_dir}"/*; do
+    [ -L "${link}" ] || continue
+    dest="$(readlink "${link}")"
+    case "${dest}" in
+      "${REPO_DIR}/skills/"*)
+        rm -f "${link}"
+        removed=$((removed + 1))
+        ;;
+    esac
+  done
+  echo "[SUCCESS] Removed ${removed} symlinks. Real folders and other links were left untouched."
 }
 
 install_project() {
@@ -121,6 +183,14 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --global|-g)
       install_global
+      shift
+      ;;
+    --claude-global)
+      install_claude_global
+      shift
+      ;;
+    --claude-uninstall)
+      uninstall_claude_global
       shift
       ;;
     --project|-p)

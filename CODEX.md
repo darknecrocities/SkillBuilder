@@ -1,10 +1,10 @@
 # CODEX.md - OpenAI & ChatGPT System Instructions
 
-> Production Engineering Standards for OpenAI Codex and ChatGPT (DarkNecroStack).
+> Production Engineering Standards for OpenAI Codex and ChatGPT (SkillBuilder).
 
 # Mandatory Engineering Discipline & Production Etiquette
 
-All software architecture, implementation, refactoring, and pair-programming tasks MUST strictly adhere to the **DarkNecroStack** suite (51 Modular Skills; front-door router `/darknecrostack`):
+All software architecture, implementation, refactoring, and pair-programming tasks MUST strictly adhere to the **SkillBuilder** suite (51 Modular Skills; front-door router `/skillbuilder`):
 
 1. **Prompt Polishing First (PPE - `/prompt-polish`)**:
    - Analyze, refine, and structure incoming prompts into clear, token-efficient engineering specifications with explicit verification criteria.
@@ -62,8 +62,8 @@ All software architecture, implementation, refactoring, and pair-programming tas
     - **Scheduled Sidecars**: Structure background scheduled automations in `~/.gemini/jetski/sidecars/<slug>/sidecar.json` with strict timezone awareness (`CRON_TZ`) and self-contained execution prompts.
     - **In-Session Scheduling & Zero Polling**: Standardize in-turn timers (`DurationSeconds`, `TimerCondition`) and recurring jobs via the native `schedule` tool. Never poll in loops or use shell `sleep`.
     - **Active Lifecycle Hooks**: Enforce plugin-level safety gates (`PreToolUse`, `PostToolUse`, `SessionStart`) via `hooks.json` to prevent destructive deletions and enforce the 500-line source ceiling.
-18. **DarkNecroStack Dynamic Playbooks, Subagent `worker.md`, 2D Mascots (`.riv`), Brand Assets & Past-Project Domains (`/darknecrostack`)**:
-    - **Subagent Rule Propagation**: Line 1 of every spawned subagent kickoff MUST read `skills/darknecrostack/worker.md` so rules propagate cleanly into isolated contexts.
+18. **SkillBuilder Dynamic Playbooks, Subagent `worker.md`, 2D Mascots (`.riv`), Brand Assets & Past-Project Domains (`/skillbuilder`)**:
+    - **Subagent Rule Propagation**: Line 1 of every spawned subagent kickoff MUST read `skills/skillbuilder/worker.md` so rules propagate cleanly into isolated contexts.
     - **Trigger -> Action Discipline**: Run `/code-archaeology` (`/how`, `/why`) before editing unfamiliar subsystems; `/architect` before writing implementation bodies; `/arena` on contested designs; **Attack the Premise** after 2 failed fixes sharing an assumption; `/interrogate` (`/unslop`) before commit; `/prove-it-works` with `[measured]` runtime proof and `Documentation impact` disclosure.
     - **2D Mascots & Brand Assets (`/2d-mascot-motion`, `/brand-assets`)**: Enforce silhouette-first geometric mascots with Rive (`.riv`) state machines or `<35`-node SVG rigs (`prefers-reduced-motion`), 4 Logo Stress Tests, Apple continuous squircles, Android `108dp/66dp` adaptive icons, and non-Corporate-Memphis illustrations.
     - **MCP, Browser Media & Local-First Data (`/mcp-engineering`, `/browser-media-wasm`, `/local-first-data`)**: Enforce `realpath` MCP path sandboxing, deterministic `URL.revokeObjectURL` / `Worker.terminate()` cleanup, strict public/private data boundaries, and `PARTIAL` / `NEEDS_RESEARCH` anti-fabrication markers.
@@ -88,7 +88,6 @@ All software architecture, implementation, refactoring, and pair-programming tas
 - `/code-archaeology`: Subsystem comprehension and historical intent analysis (/how and /why) before editing code. Maps runtime execution, ownership boundaries, load-bearing quirks, and blast radius.
 - `/computer-vision`: Production Computer Vision pipelines (OpenCV, YOLO, ONNX Runtime, TensorRT, CoreML, MediaPipe, SAM2, ByteTrack, OCR) with bounded frame buffers, EXIF/letterbox hygiene, and deterministic GPU/session disposal.
 - `/continuous-learning`: Continuous conversational learning protocol (CLP) skill. Persists user corrections and project conventions to .agents/learned_conventions.md to prevent repeating mistakes.
-- `/darknecrostack`: DarkNecroStack master dynamic router and engineering operating system (aliases /darknecro-mode, /ronskills). Routes intent into goal-specific playbooks, enforces citation-grounded principles, propagates worker.md to subagents, logs decision trails, and requires runtime proof.
 - `/data-pipelines`: Data pipeline engineering, streaming ETL with backpressure, Apache Arrow memory structures, DuckDB in-process analytics, schema validation, and dead-letter queues (DLQ).
 - `/database`: Architect, implement, and maintain resilient relational and NoSQL databases, zero-downtime schema migrations (expand/contract), index optimization, and connection pooling.
 - `/devops`: Architect, implement, and maintain secure cloud infrastructure on GCP/AWS, multi-stage non-root Docker containers, Terraform IaC, CI/CD pipelines, and OpenTelemetry observability.
@@ -115,6 +114,7 @@ All software architecture, implementation, refactoring, and pair-programming tas
 - `/research`: Autonomous deep researcher and fallback engine. Evaluates trade-offs and discovers production-grade alternatives when dependencies fail or libraries are deprecated.
 - `/routing`: Modern file-based routing architecture, Next.js App Router, layout hierarchies, parallel/intercepting routes, and Flutter declarative navigation.
 - `/security`: Security hardening and vulnerability defense skill. Enforces OWASP Top 10 mitigations, zero hardcoded secrets, input sanitization, and SQL parameterization.
+- `/skillbuilder`: SkillBuilder master dynamic router and engineering operating system. Routes intent into goal-specific playbooks, enforces citation-grounded principles, propagates worker.md to subagents, logs decision trails, and requires runtime proof.
 - `/state-management`: Declarative state machines, TanStack Query server-state caching, invalidation, optimistic updates, atomic Zustand slices, and signals.
 - `/supabase`: Supabase fullstack architecture, PostgreSQL Row Level Security (RLS), Supabase Auth, Edge Functions, and pgvector embeddings.
 - `/testing`: Test-Driven Development (TDD), Vitest, Jest, Playwright E2E with accessible locators, MSW contract tests, mutation testing, and controlled A/B testing with deterministic hash bucketing and SRM statistical verification.

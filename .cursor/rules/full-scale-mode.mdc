@@ -9,7 +9,7 @@ alwaysApply: false
 > **Role**: Master AI Systems Architect & Multi-Agent Conductor  
 > **Philosophy**: *Understand deeply. Plan deliberately. Dispatch concurrently. Budget tokens relentlessly. Harness continuously. Deliver atomically.*
 
-**Full-Scale Mode (`/full-scale-mode`)** is the multi-stage project orchestration engine inside the **DarkNecroStack** ecosystem (front-door router: [`/darknecrostack`](../darknecrostack/SKILL.md)). It unifies all **51 modular engineering skills** into a structured, closed-loop delivery engine featuring:
+**Full-Scale Mode (`/full-scale-mode`)** is the multi-stage project orchestration engine inside the **SkillBuilder** ecosystem (front-door router: [`/skillbuilder`](../skillbuilder/SKILL.md)). It unifies all **51 modular engineering skills** into a structured, closed-loop delivery engine featuring:
 1. **The 5-Stage Delivery Lifecycle**: `Discover` $\rightarrow$ `Plan` $\rightarrow$ `Build` $\rightarrow$ `Verify & Harness Loop` $\rightarrow$ `Release`.
 2. **Orchestration Memory Subsystem**: Active session tracking, milestone progression, and multi-agent coordination via `.agents/memory/orchestration_state.json`.
 3. **Multi-Tier Harness Engineering & Bounded Self-Healing Loop**: 5 verification tiers with automated error diagnostics and regression-free remediation (up to 3 loop iterations).
@@ -127,8 +127,8 @@ flowchart TD
 ```
 
 ### Platform Domain Specialization (PDS) & Dynamic Target Routing:
-Shared dynamic target routing across **`/darknecrostack`** and **`/full-scale-mode`** ([`playbooks/dynamic-platform-routing.md`](../darknecrostack/playbooks/dynamic-platform-routing.md)):
-- **Mobile (`ios/`, `android/`, Flutter, RN)**: Mounts `/mobile-ui` + [`playbooks/mobile-responsive.md`](../darknecrostack/playbooks/mobile-responsive.md), prunes `/web-ui` (`~1,850` tokens saved).
+Shared dynamic target routing across **`/skillbuilder`** and **`/full-scale-mode`** ([`playbooks/dynamic-platform-routing.md`](../skillbuilder/playbooks/dynamic-platform-routing.md)):
+- **Mobile (`ios/`, `android/`, Flutter, RN)**: Mounts `/mobile-ui` + [`playbooks/mobile-responsive.md`](../skillbuilder/playbooks/mobile-responsive.md), prunes `/web-ui` (`~1,850` tokens saved).
 - **App (Desktop / Electron / Tauri / Offline-First)**: Mounts `/frontend`, `/local-first-data`, `/browser-media-wasm`, prunes `/mobile-ui`.
 - **Web (React 19, Next.js, Vue, Tailwind)**: Mounts `/web-ui` + `playbooks/visual-parity.md`, prunes `/mobile-ui` (`~1,850` tokens saved).
 - **Universal (Web + Mobile)**: Partitions client work into decoupled subagent tracks (`Track-Web` vs `Track-Mobile`) via `worker.md` with zero cross-platform bleed.
@@ -143,9 +143,9 @@ ASR automatically detects project patterns and dynamically activates resonant sk
 - **Edge AI, CV, VLM & Local LLM (`Modelfile`, `gguf`, `mlx`, `weights/`, `mmproj`)** $\rightarrow$ Activates `/local-llm`, `/computer-vision`, `/vlm-multimodal`, `/ai-integration`.
 - **Cloud Infrastructure (`Dockerfile`, `cloudbuild.yaml`, `cdk.json`)** $\rightarrow$ Activates `/gcp`, `/aws`, `/devops`.
 - **Serverless Persistence (`firebase.json`, `supabase`)** $\rightarrow$ Activates `/firebase`, `/supabase`, `/database`.
-- **Core Engineering Gates (Always Active)** $\rightarrow$ `/darknecrostack`, `/prompt-polish`, `/code-archaeology`, `/architect`, `/interrogate`, `/prove-it-works`, `/qa`, `/security`, `/git-workflow`, `/world-class-engineering`.
+- **Core Engineering Gates (Always Active)** $\rightarrow$ `/skillbuilder`, `/prompt-polish`, `/code-archaeology`, `/architect`, `/interrogate`, `/prove-it-works`, `/qa`, `/security`, `/git-workflow`, `/world-class-engineering`.
 - **Mascots, Brand Assets, MCP & Browser Media** $\rightarrow$ `/2d-mascot-motion` (`.riv`), `/brand-assets`, `/mcp-engineering`, `/browser-media-wasm`, `/local-first-data`.
-- **Subagent Rule Propagation**: Line 1 of every subagent kickoff MUST read `skills/darknecrostack/worker.md`.
+- **Subagent Rule Propagation**: Line 1 of every subagent kickoff MUST read `skills/skillbuilder/worker.md`.
 
 ---
 
@@ -161,7 +161,7 @@ Concurrent agents executing across persistence or cloud layers enforce:
 
 | Skill Command | Primary Stage & Phase | Role in Full-Scale Mode |
 | :--- | :--- | :--- |
-| `/darknecrostack` | Stage 0 / Router | Dynamic Trigger -> Action router, `worker.md` subagent propagation, 24 principles, 18 playbooks. |
+| `/skillbuilder` | Stage 0 / Router | Dynamic Trigger -> Action router, `worker.md` subagent propagation, 24 principles, 18 playbooks. |
 | `/code-archaeology` | Stage 1 / Discovery | Traces runtime execution (`/how`), ownership, and git/ADR intent (`/why`) before editing. |
 | `/architect` | Stage 2 / Blueprint | Interface-first type/schema/layout sketching and `<500`-line file ownership partitioning. |
 | `/arena` | Stage 2–3 / Exploration | Parallel orthogonal candidate prototyping, weighted rubric scoring, and clean trait grafting. |

@@ -1,0 +1,12 @@
+{
+  "name": "skillbuilder",
+  "version": "4.1.0",
+  "license": "MIT",
+  "description": "51 modular engineering skills for Claude Code: dynamic trigger routing (/skillbuilder), security, testing, QA, database, cloud, UI and AI integration, with safety and line-limit hooks.",
+  "author": {
+    "name": "Arron Kian Parejas",
+    "url": "https://github.com/darknecrocities"
+  },
+  "homepage": "https://github.com/darknecrocities/SkillBuilder",
+  "repository": "https://github.com/darknecrocities/SkillBuilder"
+}

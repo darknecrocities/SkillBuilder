@@ -106,7 +106,7 @@ def main() -> int:
     violations = scan_path(Path(args.path).resolve())
     print(f"=== 2D Mascot & Vector Motion Audit: {args.path} ===")
     if not violations:
-        print("[PASS] All inspected mascot assets and controllers meet DarkNecroStack standards.")
+        print("[PASS] All inspected mascot assets and controllers meet SkillBuilder standards.")
         return 0
 
     for item in violations:

@@ -19,7 +19,7 @@ def audit_file_lines(file_path: Path) -> tuple[int, str]:
         return 0, "File not found"
 
     # Skip minified, lock, or non-source files
-    ignored_exts = {".json", ".lock", ".svg", ".png", ".jpg", ".map", ".min.js", ".min.css"}
+    ignored_exts = {".json", ".lock", ".svg", ".png", ".jpg", ".map", ".min.js", ".min.css", ".md", ".txt"}
     if any(file_path.name.endswith(ext) for ext in ignored_exts):
         return 0, "Ignored file type"
 
@@ -48,7 +48,9 @@ def main() -> None:
     if raw_input:
         try:
             payload = json.loads(raw_input)
-            path_str = payload.get("Path", "") or payload.get("path", "")
+            tool_input = payload.get("tool_input") or {}
+            path_str = (tool_input.get("file_path", "") or payload.get("Path", "")
+                        or payload.get("path", ""))
         except json.JSONDecodeError:
             path_str = raw_input.strip()
     elif len(sys.argv) > 1:
@@ -61,6 +63,8 @@ def main() -> None:
     lines, msg = audit_file_lines(target_path)
     if lines > 350:
         print(f"[SkillBuilder Line Guard] {msg}", file=sys.stderr)
+    if lines > 500:
+        sys.exit(2)
 
     sys.exit(0)
 

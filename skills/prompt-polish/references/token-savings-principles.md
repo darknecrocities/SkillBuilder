@@ -18,7 +18,7 @@
 
 | Tier | Target Prompt Context | Active Skills Loaded |
 | :--- | :--- | :--- |
-| **T1 Bugfix / Surgical** | `< 3,500` tokens | `darknecrostack` + `code-archaeology` + `prove-it-works` |
+| **T1 Bugfix / Surgical** | `< 3,500` tokens | `skillbuilder` + `code-archaeology` + `prove-it-works` |
 | **T2 Feature Slice** | `4,000–7,500` tokens | `architect` + domain skill + `interrogate` + `prove-it-works` |
 | **T3 Visual / Mascot / Brand** | `4,500–8,000` tokens | `ui` + (`web-ui` OR `mobile-ui`) + `2d-mascot-motion` / `brand-assets` + `anti-slop` |
 | **T4 Full-Scale Multi-Track** | Partitioned across workers | `full-scale-mode` coordinator + per-worker `worker.md` |

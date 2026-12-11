@@ -1,6 +1,6 @@
 # Playbook: Dynamic Platform & Target Routing (`dynamic-platform-routing`)
 
-Shared instruction playbook for **`/darknecrostack`** and **`/full-scale-mode`**. Detect the active target (`mobile`, `app`, `web`, `universal`, or `ai-edge`) before loading UI, persistence, or subagent tracks so irrelevant rules are pruned (`~1,850+` tokens saved/turn).
+Shared instruction playbook for **`/skillbuilder`** and **`/full-scale-mode`**. Detect the active target (`mobile`, `app`, `web`, `universal`, or `ai-edge`) before loading UI, persistence, or subagent tracks so irrelevant rules are pruned (`~1,850+` tokens saved/turn).
 
 ## Target Routing Matrix
 

@@ -1,6 +1,6 @@
 # Universal Google Antigravity Integration Guide
 
-This guide provides instructions for integrating **DarkNecroStack (`darknecrostack`, formerly SkillBuilder)** into **Google Antigravity** on any machine. It enables software teams and individual developers to equip their AI coding agents with dynamic playbook routing, `worker.md` subagent propagation, anti-slop UI/2D mascot (`.riv`) craftsmanship, brand asset pipelines, MCP/browser-media/local-first patterns, and automated QA verification.
+This guide provides instructions for integrating **SkillBuilder (`skillbuilder`)** into **Google Antigravity** on any machine. It enables software teams and individual developers to equip their AI coding agents with dynamic playbook routing, `worker.md` subagent propagation, anti-slop UI/2D mascot (`.riv`) craftsmanship, brand asset pipelines, MCP/browser-media/local-first patterns, and automated QA verification.
 
 ---
 
@@ -18,7 +18,7 @@ Antigravity discovers skills and plugins hierarchically. Choose the method that 
 
 ## 2. Method 1: Global Plugin Setup (Recommended)
 
-Installing DarkNecroStack as a global plugin ensures that **any** Antigravity session on your workstation automatically inherits all 51 skills without requiring project-by-project setup.
+Installing SkillBuilder as a global plugin ensures that **any** Antigravity session on your workstation automatically inherits all 51 skills without requiring project-by-project setup.
 
 ### Step 1: Clone or Copy SkillBuilder
 ```bash
@@ -126,7 +126,7 @@ Open any conversation in Antigravity and type:
 > *"What skills do you have available for database, cloud storage, and full-scale orchestration?"*
 
 The agent should confirm awareness of the **51 synchronized skills**, including:
-- `/darknecrostack` (`/darknecro-mode`, `/ronskills`), `/code-archaeology`, `/architect`, `/arena`, `/interrogate`, `/prove-it-works`
+- `/skillbuilder`, `/code-archaeology`, `/architect`, `/arena`, `/interrogate`, `/prove-it-works`
 - `/2d-mascot-motion` (`.riv`), `/brand-assets`, `/video-editing`
 - `/mcp-engineering`, `/browser-media-wasm`, `/local-first-data`
 - `/computer-vision`, `/vlm-multimodal`, `/local-llm`, `/ai-integration`, `/ai`, `/research`

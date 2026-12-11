@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-export_multiplatform.py - Universal exporter converting DarkNecroStack skills and rules
+export_multiplatform.py - Universal exporter converting SkillBuilder skills and rules
 into native configuration formats for Cursor (.cursor/rules/*.mdc, .cursorrules),
 Claude Code (CLAUDE.md), Codex/OpenAI (CODEX.md), Windsurf (.windsurfrules), and Cline (.clinerules).
 """
@@ -25,7 +25,7 @@ CURSOR_GLOB_MAP: Dict[str, str] = {
     "local-llm": "Modelfile,*.gguf,*.py,*.ts,*.sh",
     "ai-integration": "*.py,*.ts,*.tsx,.env*",
     "testing": "*.test.*,*.spec.*,test_*.py",
-    "darknecrostack": "*",
+    "skillbuilder": "*",
 }
 
 
@@ -81,11 +81,11 @@ def export_cursor_rules(repo_dir: Path, target_dir: Path) -> List[str]:
 
     cursorrules_path = target_dir / ".cursorrules"
     cursorrules_content = (
-        f"# DarkNecroStack Core Guidelines for Cursor AI\n\n"
+        f"# SkillBuilder Core Guidelines for Cursor AI\n\n"
         f"{core_rules}\n\n"
         f"## {len(skills)} Modular Skills Available\n"
         f"Detailed playbooks and rules are loaded from `.cursor/rules/*.mdc`.\n"
-        f"Subagent bootstrap: `skills/darknecrostack/worker.md`.\n"
+        f"Subagent bootstrap: `skills/skillbuilder/worker.md`.\n"
     )
     cursorrules_path.write_text(cursorrules_content, encoding="utf-8")
     created_files.append(str(cursorrules_path))
@@ -102,19 +102,19 @@ def export_claude_rules(repo_dir: Path, target_dir: Path) -> List[str]:
     skills = get_all_skills(repo_dir)
     skills_summary = "\n".join(f"- **`/{name}`**: {desc}" for name, desc, _ in skills)
 
-    content = f"""# CLAUDE.md - DarkNecroStack Engineering Guidelines for Claude Code
+    content = f"""# CLAUDE.md - SkillBuilder Engineering Guidelines for Claude Code
 
 > Universal Engineering Discipline for Anthropic Claude Code & Claude Desktop.
 
 {core_rules}
 
-## Available DarkNecroStack Disciplines ({len(skills)} Skills)
+## Available SkillBuilder Disciplines ({len(skills)} Skills)
 
 {skills_summary}
 
 ## Code Generation, Multi-Agent Sync & Storage Safety Instructions
 - Enforce the multi-tiered 500-line physical limit (target sweet spot: 150–250 lines; warning: 350 lines).
-- Start every spawned subagent kickoff with: `Read <abs-path>/skills/darknecrostack/worker.md before anything else.`
+- Start every spawned subagent kickoff with: `Read <abs-path>/skills/skillbuilder/worker.md before anything else.`
 - Zero fake mock databases: use SQLite, PostgreSQL, or structured file stores.
 - Idempotent Single-Slot Backups (Zero Spam): Maintain one canonical backup per resource state keyed by SHA-256 digest in `.backups/backup_manifest.json`. Never create duplicate `.bak.1`, `.bak.2` copies when state is unchanged.
 - Sensitive Deletion Human-in-the-Loop Gate: Halt and warn the user first before executing any `DROP`, `TRUNCATE`, unconditioned `DELETE`, bucket/collection purge, or sensitive file removal.
@@ -137,7 +137,7 @@ def export_codex_rules(repo_dir: Path, target_dir: Path) -> List[str]:
 
     content = f"""# CODEX.md - OpenAI & ChatGPT System Instructions
 
-> Production Engineering Standards for OpenAI Codex and ChatGPT (DarkNecroStack).
+> Production Engineering Standards for OpenAI Codex and ChatGPT (SkillBuilder).
 
 {core_rules}
 
@@ -162,7 +162,7 @@ def export_windsurf_rules(repo_dir: Path, target_dir: Path) -> List[str]:
     windsurf_path = target_dir / ".windsurfrules"
     agents_md = repo_dir / "AGENTS.md"
     core_rules = agents_md.read_text(encoding="utf-8") if agents_md.exists() else ""
-    windsurf_path.write_text(f"# Windsurf & Cascade AI Rules (DarkNecroStack)\n\n{core_rules}\n", encoding="utf-8")
+    windsurf_path.write_text(f"# Windsurf & Cascade AI Rules (SkillBuilder)\n\n{core_rules}\n", encoding="utf-8")
     return [str(windsurf_path)]
 
 
@@ -172,7 +172,7 @@ def export_cline_rules(repo_dir: Path, target_dir: Path) -> List[str]:
     cline_path = target_dir / ".clinerules"
     agents_md = repo_dir / "AGENTS.md"
     core_rules = agents_md.read_text(encoding="utf-8") if agents_md.exists() else ""
-    cline_path.write_text(f"# Cline & Roo-Code System Rules (DarkNecroStack)\n\n{core_rules}\n", encoding="utf-8")
+    cline_path.write_text(f"# Cline & Roo-Code System Rules (SkillBuilder)\n\n{core_rules}\n", encoding="utf-8")
     return [str(cline_path)]
 
 
@@ -188,8 +188,8 @@ def export_all(repo_dir: Path, target_dir: Path) -> List[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export DarkNecroStack rules to Cursor, Claude, Codex, Windsurf, or Cline.")
-    parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent), help="Root path of DarkNecroStack repository")
+    parser = argparse.ArgumentParser(description="Export SkillBuilder rules to Cursor, Claude, Codex, Windsurf, or Cline.")
+    parser.add_argument("--repo", default=str(Path(__file__).resolve().parent.parent), help="Root path of SkillBuilder repository")
     parser.add_argument("--target", "-t", required=True, help="Target project directory to install rules into")
     parser.add_argument("--platform", "-p", choices=["cursor", "claude", "codex", "windsurf", "cline", "all"], default="all")
     args = parser.parse_args()
@@ -197,7 +197,7 @@ def main() -> int:
     repo_dir = Path(args.repo).resolve()
     target_dir = Path(args.target).resolve()
     if not repo_dir.exists():
-        print(f"Error: DarkNecroStack repo directory '{repo_dir}' not found.", file=sys.stderr)
+        print(f"Error: SkillBuilder repo directory '{repo_dir}' not found.", file=sys.stderr)
         return 1
 
     exporters = {

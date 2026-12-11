@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-route_task.py - DarkNecroStack Dynamic Intent Router, Combo Resolver & PDS Pruner.
+route_task.py - SkillBuilder Dynamic Intent Router, Combo Resolver & PDS Pruner.
 
 Classifies a prompt or named combo preset into a target playbook, minimal
 skill bundle, pruned skills (Platform Domain Specialization), and subagent
@@ -109,7 +109,7 @@ def detect_platform_targets(repo_path: Path, prompt_lower: str) -> Set[str]:
 
 
 def match_playbook(prompt_lower: str, platforms: Set[str] | None = None) -> str:
-    """Match prompt text and detected platforms to the highest-priority DarkNecroStack playbook."""
+    """Match prompt text and detected platforms to the highest-priority SkillBuilder playbook."""
     active_platforms = platforms or set()
     mobile_layout_kw = ("responsive", "adaptive", "tablet", "foldable", "split view", "split screen", "safe area", "size class", "windowsizeclass", "landscape")
     if "mobile" in active_platforms and any(k in prompt_lower for k in mobile_layout_kw):
@@ -137,7 +137,7 @@ def _apply_client_pds(platforms: Set[str], active: List[str], pruned: List[str])
 
 def build_skill_bundle(playbook: str, platforms: Set[str], repo_path: Path) -> Dict[str, List[str]]:
     """Select active and PDS-pruned skills for minimal token overhead."""
-    active: List[str] = ["darknecrostack", "prove-it-works"]
+    active: List[str] = ["skillbuilder", "prove-it-works"]
     pruned: List[str] = []
 
     if playbook in {"investigation", "bug-fix", "runtime-forensics", "trace-forensics"}:
@@ -178,7 +178,7 @@ def build_skill_bundle(playbook: str, platforms: Set[str], repo_path: Path) -> D
     if playbook == "figure-it-out":
         active.append("full-scale-mode")
 
-    worker_path = (repo_path / "skills" / "darknecrostack" / "worker.md").resolve()
+    worker_path = (repo_path / "skills" / "skillbuilder" / "worker.md").resolve()
     return {
         "active_skills": list(dict.fromkeys(active)),
         "pruned_skills": list(dict.fromkeys(pruned)),
@@ -192,11 +192,11 @@ def route_combo(combo_name: str, repo_path: Path) -> Dict[str, object]:
     if combo_name not in COMBO_PRESETS:
         raise ValueError(f"Unknown combo '{combo_name}'. Available: {sorted(COMBO_PRESETS)}")
     preset = COMBO_PRESETS[combo_name]
-    worker_path = (repo_path / "skills" / "darknecrostack" / "worker.md").resolve()
-    active = ["darknecrostack", *preset["skills"], "prove-it-works"]  # type: ignore[misc]
+    worker_path = (repo_path / "skills" / "skillbuilder" / "worker.md").resolve()
+    active = ["skillbuilder", *preset["skills"], "prove-it-works"]  # type: ignore[misc]
     pruned: List[str] = list(preset["pruned"])  # type: ignore[arg-type]
     return {
-        "playbook": "skills/darknecrostack/playbooks/combo-stacks.md",
+        "playbook": "skills/skillbuilder/playbooks/combo-stacks.md",
         "combo": combo_name,
         "category": preset["category"],
         "detected_platforms": [],
@@ -214,7 +214,7 @@ def route_prompt(prompt: str, repo_path: Path) -> Dict[str, object]:
     playbook = match_playbook(prompt_lower, platforms)
     bundle = build_skill_bundle(playbook, platforms, repo_path)
     return {
-        "playbook": f"skills/darknecrostack/playbooks/{playbook}.md",
+        "playbook": f"skills/skillbuilder/playbooks/{playbook}.md",
         "detected_platforms": sorted(platforms),
         "active_skills": bundle["active_skills"],
         "pruned_skills": bundle["pruned_skills"],
@@ -224,7 +224,7 @@ def route_prompt(prompt: str, repo_path: Path) -> Dict[str, object]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Route a prompt or combo preset via DarkNecroStack.")
+    parser = argparse.ArgumentParser(description="Route a prompt or combo preset via SkillBuilder.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--prompt", "-p", help="Incoming user prompt")
     group.add_argument("--combo", "-c", choices=sorted(COMBO_PRESETS), help="Categorized multi-skill combo preset")
@@ -238,7 +238,7 @@ def main() -> int:
         print(json.dumps(decision, indent=2))
         return 0
 
-    print("=== DarkNecroStack Dynamic Route ===")
+    print("=== SkillBuilder Dynamic Route ===")
     print(f"Playbook         : {decision['playbook']}")
     if decision.get("combo"):
         print(f"Combo ({decision['category']}): {decision['combo']}")

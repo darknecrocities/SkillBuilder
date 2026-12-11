@@ -18,7 +18,7 @@ description: Native mobile UI/UX craftsmanship, responsive adaptive layouts (iOS
 | [references/native-motion-and-gestures.md](references/native-motion-and-gestures.md) | Harmonic springs, `matchedGeometryEffect`, `SharedTransitionLayout`, `PredictiveBackHandler`, Reanimated 3, Impeller, haptics. |
 | [scripts/verify_mobile_ui_hygiene.py](scripts/verify_mobile_ui_hygiene.py) | Audits hardcoded widths, linear easing, missing safe areas, `UIScreen.main.bounds`/`Dimensions.get` traps, fixed text heights, and portrait locks. |
 
-> **Agent Execution Playbook**: Follow [`skills/darknecrostack/playbooks/mobile-responsive.md`](../darknecrostack/playbooks/mobile-responsive.md) when building or reviewing responsive iOS/Android layouts.
+> **Agent Execution Playbook**: Follow [`skills/skillbuilder/playbooks/mobile-responsive.md`](../skillbuilder/playbooks/mobile-responsive.md) when building or reviewing responsive iOS/Android layouts.
 
 ---
 
