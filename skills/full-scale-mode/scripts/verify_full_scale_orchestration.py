@@ -19,11 +19,11 @@ from typing import Any, Dict, List, Optional, Set
 REQUIRED_SKILLS: Set[str] = {
     "2d-mascot-motion", "3d", "ai", "ai-integration", "anti-slop", "antigravity-automation", "api-design", "architect",
     "arena", "aws", "backend", "brand-assets", "browser-media-wasm", "code-archaeology", "computer-vision",
-    "continuous-learning", "darknecrostack", "data-pipelines", "database", "devops", "firebase",
-    "frontend", "full-scale-mode", "fullstack", "gcp", "git-workflow", "i18n", "interrogate",
-    "local-first-data", "local-llm", "mcp-engineering", "mobile-ui", "observability",
-    "performance", "production-etiquette", "project-skills", "prompt-polish", "prove-it-works",
-    "qa", "refactor", "research", "routing", "security", "state-management", "supabase",
+    "context-engineering", "continuous-learning", "darknecrostack", "data-pipelines", "database", "devops", "firebase",
+    "frontend", "full-scale-mode", "fullstack", "gcp", "git-workflow", "guard", "i18n", "interrogate",
+    "llm-wiki", "local-first-data", "local-llm", "mcp-engineering", "mobile-ui", "observability", "office-hours",
+    "performance", "plan-review", "production-etiquette", "project-skills", "prompt-polish", "prove-it-works",
+    "qa", "refactor", "research", "retro", "routing", "security", "ship", "spec-loop", "state-management", "supabase",
     "testing", "ui", "video-editing", "vlm-multimodal", "web-ui", "world-class-engineering",
 }
 

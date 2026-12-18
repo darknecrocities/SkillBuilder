@@ -31,7 +31,7 @@ class TestVerifyFullScaleOrchestration(unittest.TestCase):
         self.repo_root = Path(__file__).resolve().parent.parent.parent.parent
 
     def test_repo_skill_registry_has_all_required_skills(self):
-        self.assertEqual(len(REQUIRED_SKILLS), 51)
+        self.assertEqual(len(REQUIRED_SKILLS), 59)
         violations = audit_skill_registry(self.repo_root)
         self.assertEqual(len(violations), 0, f"Expected clean registry, got: {violations}")
 

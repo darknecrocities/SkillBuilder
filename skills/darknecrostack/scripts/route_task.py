@@ -70,8 +70,13 @@ COMBO_PRESETS: Dict[str, Dict[str, object]] = {
     },
     "combo-safe-refactor": {
         "category": "Audit, A/B Testing, Refactor & Release",
-        "skills": ["code-archaeology", "refactor", "testing", "interrogate", "prove-it-works"],
+        "skills": ["code-archaeology", "guard", "refactor", "testing", "interrogate", "prove-it-works"],
         "pruned": ["3d"],
+    },
+    "combo-v2-sprint": {
+        "category": "gstack + LLM Wiki + 2026 SDD Sprint",
+        "skills": ["office-hours", "plan-review", "spec-loop", "context-engineering", "guard", "ship", "llm-wiki", "retro"],
+        "pruned": ["3d", "video-editing"],
     },
 }
 
