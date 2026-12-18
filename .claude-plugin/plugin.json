@@ -1,0 +1,9 @@
+{
+  "name": "darknecrostack",
+  "displayName": "DarkNecroStack v2 (SkillBuilder)",
+  "version": "5.0.0",
+  "description": "59 token-optimized engineering skills: gstack/pstack playbooks, LLM Wiki, Context Engineering, SDD+Ralph spec-loop, and dual-harness safety hooks.",
+  "author": {
+    "name": "Arron Kian Parejas (@darknecrocities)"
+  }
+}

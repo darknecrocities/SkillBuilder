@@ -11,6 +11,26 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 scripts/hooks/pre_tool_use_safety.py",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 scripts/hooks/pre_tool_use_safety.py",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },

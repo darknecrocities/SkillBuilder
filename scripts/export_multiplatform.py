@@ -93,64 +93,54 @@ def export_cursor_rules(repo_dir: Path, target_dir: Path) -> List[str]:
 
 
 def export_claude_rules(repo_dir: Path, target_dir: Path) -> List[str]:
-    """Export skills to CLAUDE.md for Claude Code CLI and Anthropic models."""
+    """Export token-optimized CLAUDE.md for Claude Code (progressive disclosure native)."""
     target_dir.mkdir(parents=True, exist_ok=True)
     claude_path = target_dir / "CLAUDE.md"
 
     agents_md = repo_dir / "AGENTS.md"
     core_rules = agents_md.read_text(encoding="utf-8") if agents_md.exists() else ""
     skills = get_all_skills(repo_dir)
-    skills_summary = "\n".join(f"- **`/{name}`**: {desc}" for name, desc, _ in skills)
+    compact_index = ", ".join(f"`/{name}`" for name, _, _ in skills)
 
-    content = f"""# CLAUDE.md - DarkNecroStack Engineering Guidelines for Claude Code
+    content = f"""# CLAUDE.md - DarkNecroStack v2 for Claude Code
 
-> Universal Engineering Discipline for Anthropic Claude Code & Claude Desktop.
+> Native Claude Code plugin (`.claude-plugin/plugin.json` + `hooks/hooks.json`). Full skill instructions load on demand from `skills/<name>/SKILL.md`.
 
 {core_rules}
 
 ## Available DarkNecroStack Disciplines ({len(skills)} Skills)
+{compact_index}
 
-{skills_summary}
-
-## Code Generation, Multi-Agent Sync & Storage Safety Instructions
-- Enforce the multi-tiered 500-line physical limit (target sweet spot: 150–250 lines; warning: 350 lines).
-- Start every spawned subagent kickoff with: `Read <abs-path>/skills/darknecrostack/worker.md before anything else.`
-- Zero fake mock databases: use SQLite, PostgreSQL, or structured file stores.
-- Idempotent Single-Slot Backups (Zero Spam): Maintain one canonical backup per resource state keyed by SHA-256 digest in `.backups/backup_manifest.json`. Never create duplicate `.bak.1`, `.bak.2` copies when state is unchanged.
-- Sensitive Deletion Human-in-the-Loop Gate: Halt and warn the user first before executing any `DROP`, `TRUNCATE`, unconditioned `DELETE`, bucket/collection purge, or sensitive file removal.
-- Prohibit neon purple gradients, glowing borders, card-soup layouts, Corporate Memphis illustrations, and raw emojis in UI buttons.
-- Keep commits under 1,000 changed lines with Documentation Impact disclosed.
+## Storage Safety & Multi-Agent Invariants
+- Idempotent Single-Slot Backups: one canonical backup per resource state in `.backups/backup_manifest.json`.
+- Sensitive Deletion Human-in-the-Loop Gate: halt and warn before `DROP`, `TRUNCATE`, unconditioned `DELETE`, or destructive infra teardown.
+- Subagent bootstrap: Line 1 of every subagent prompt reads `skills/darknecrostack/worker.md`.
 """
     claude_path.write_text(content, encoding="utf-8")
     return [str(claude_path)]
 
 
 def export_codex_rules(repo_dir: Path, target_dir: Path) -> List[str]:
-    """Export skills to CODEX.md for OpenAI models, Custom Instructions, and Codex."""
+    """Export token-optimized CODEX.md for OpenAI Codex and ChatGPT."""
     target_dir.mkdir(parents=True, exist_ok=True)
     codex_path = target_dir / "CODEX.md"
 
     agents_md = repo_dir / "AGENTS.md"
     core_rules = agents_md.read_text(encoding="utf-8") if agents_md.exists() else ""
     skills = get_all_skills(repo_dir)
-    skills_summary = "\n".join(f"- `/{name}`: {desc}" for name, desc, _ in skills)
+    compact_index = ", ".join(f"`/{name}`" for name, _, _ in skills)
 
-    content = f"""# CODEX.md - OpenAI & ChatGPT System Instructions
-
-> Production Engineering Standards for OpenAI Codex and ChatGPT (DarkNecroStack).
+    content = f"""# CODEX.md - DarkNecroStack v2 Instructions for OpenAI Codex
 
 {core_rules}
 
 ## Skill Index ({len(skills)} Skills)
-{skills_summary}
+{compact_index}
 
 ## Developer Directives
-1. Multi-tiered maintainability: strict 500-line ceiling, 350-line warning threshold, and 150–250 line sweet spot.
-2. Never interpolate variables into SQL queries (prevent SQL injection).
-3. Zero decorative badges, shields.io icons, or synthetic AI marketing copy.
-4. Autonomous research: when a library is broken, evaluate and recommend drop-in replacements.
-5. Idempotent Single-Slot Backups: maintain a single SHA-256 content-hashed backup per resource state; never spam duplicate backup files across concurrent agent runs.
-6. Sensitive Deletion Gate: always notify the user with impact scope and backup hash before deleting tables, columns, buckets, collections, or sensitive files.
+1. Multi-tiered maintainability: strict 500-line ceiling, 350-line warning, 150-250 line sweet spot.
+2. Sensitive Deletion Gate: halt and confirm before destructive DB, storage, or git operations.
+3. Zero decorative badges, mock databases, or AI marketing copy.
 """
     codex_path.write_text(content, encoding="utf-8")
     return [str(codex_path)]

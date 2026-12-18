@@ -31,8 +31,13 @@ class TestExportMultiplatform(unittest.TestCase):
 
     def test_get_all_skills(self):
         skills = get_all_skills(self.repo_dir)
-        self.assertGreaterEqual(len(skills), 51, f"Expected at least 51 skills, found {len(skills)}")
+        self.assertGreaterEqual(len(skills), 59, f"Expected at least 59 skills, found {len(skills)}")
         names = [s[0] for s in skills]
+        for expected in (
+            "office-hours", "plan-review", "guard", "ship",
+            "retro", "llm-wiki", "context-engineering", "spec-loop",
+        ):
+            self.assertIn(expected, names)
         self.assertIn("computer-vision", names)
         self.assertIn("vlm-multimodal", names)
         self.assertIn("ai-integration", names)
@@ -80,6 +85,7 @@ class TestExportMultiplatform(unittest.TestCase):
         self.assertNotIn("(20 Skills)", content)
         self.assertIn("Idempotent Single-Slot Backups", content)
         self.assertIn("Sensitive Deletion Human-in-the-Loop Gate", content)
+        self.assertLessEqual(int(len(content) / 3.8), 1200, "CLAUDE.md exceeded 1,200 token budget")
 
     def test_export_codex_rules(self):
         skills = get_all_skills(self.repo_dir)

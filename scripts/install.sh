@@ -25,6 +25,7 @@ Antigravity Options:
 Multi-Platform Export Options:
   --cursor <DIR>       Export Cursor rules (.cursor/rules/*.mdc + .cursorrules)
   --claude <DIR>       Export Anthropic Claude Code rules (CLAUDE.md)
+  --claude-plugin      Print/validate native Claude Code plugin usage (--plugin-dir)
   --codex <DIR>        Export OpenAI Codex / ChatGPT instructions (CODEX.md)
   --windsurf <DIR>     Export Windsurf Cascade rules (.windsurfrules)
   --cline <DIR>        Export Cline / Roo-Code rules (.clinerules)
@@ -146,6 +147,16 @@ while [ $# -gt 0 ]; do
       fi
       export_platform "claude" "$2"
       shift 2
+      ;;
+    --claude-plugin)
+      echo "=== DarkNecroStack v2 Native Claude Code Plugin ==="
+      echo "Manifest: ${REPO_DIR}/.claude-plugin/plugin.json"
+      echo "Hooks:    ${REPO_DIR}/hooks/hooks.json"
+      echo "Run:      claude --plugin-dir \"${REPO_DIR}\""
+      if command -v claude >/dev/null 2>&1; then
+        claude plugin validate "${REPO_DIR}" || true
+      fi
+      shift
       ;;
     --codex)
       if [ -z "${2:-}" ]; then

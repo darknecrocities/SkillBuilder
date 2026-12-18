@@ -9,6 +9,7 @@ token savings across all DarkNecroStack skills.
 
 import argparse
 from collections import Counter
+import json
 import re
 import sys
 from pathlib import Path
@@ -17,6 +18,10 @@ from typing import Any, Dict, List, Tuple
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 MIN_REF_TOKENS = 100
+MAX_DESC_CHARS = 150
+MAX_SKILL_MD_TOKENS = 1500
+MAX_AGENTS_TOKENS = 1000
+MAX_CLAUDE_TOKENS = 1200
 DEFERRED_DIRS = ("references", "principles", "playbooks")
 
 
@@ -129,7 +134,39 @@ def collect_deferred_docs(skill_folder: Path) -> Tuple[int, int, List[Dict[str, 
     return ref_count, ref_tokens, shallow_violations
 
 
-def audit_single_skill(skill_folder: Path, strict_depth: bool = False) -> Dict[str, Any]:
+def audit_dual_harness_and_rules(repo_root: Path) -> List[Dict[str, str]]:
+    """Validate dual-harness manifests (Antigravity + Claude Code) and always-on rule budgets."""
+    violations: List[Dict[str, str]] = []
+    required_json = [
+        repo_root / "plugin.json",
+        repo_root / "hooks.json",
+        repo_root / ".claude-plugin" / "plugin.json",
+        repo_root / "hooks" / "hooks.json",
+    ]
+    for jf in required_json:
+        if not jf.is_file():
+            violations.append({"rule": "MISSING-HARNESS-MANIFEST", "message": f"Missing {jf.relative_to(repo_root)}"})
+            continue
+        try:
+            json.loads(jf.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            violations.append({"rule": "INVALID-HARNESS-JSON", "message": f"Invalid JSON in {jf.name}: {exc}"})
+
+    agents_md = repo_root / "AGENTS.md"
+    if agents_md.is_file():
+        atoks = estimate_tokens(agents_md.read_text(encoding="utf-8"))
+        if atoks > MAX_AGENTS_TOKENS:
+            violations.append({"rule": "AGENTS-MD-TOKEN-BUDGET", "message": f"AGENTS.md is {atoks} tok (> {MAX_AGENTS_TOKENS} budget)"})
+
+    claude_md = repo_root / "CLAUDE.md"
+    if claude_md.is_file():
+        ctoks = estimate_tokens(claude_md.read_text(encoding="utf-8"))
+        if ctoks > MAX_CLAUDE_TOKENS:
+            violations.append({"rule": "CLAUDE-MD-TOKEN-BUDGET", "message": f"CLAUDE.md is {ctoks} tok (> {MAX_CLAUDE_TOKENS} budget)"})
+    return violations
+
+
+def audit_single_skill(skill_folder: Path, strict_depth: bool = False, check_token_budget: bool = False) -> Dict[str, Any]:
     """Audit a single skill directory."""
     skill_md = skill_folder / "SKILL.md"
     result: Dict[str, Any] = {"skill": skill_folder.name, "valid": True, "violations": [], "token_benchmark": {}}
@@ -144,7 +181,7 @@ def audit_single_skill(skill_folder: Path, strict_depth: bool = False) -> Dict[s
     if len(lines) > 350:
         result["violations"].append({"rule": "SKILL-MD-LINE-OVERRUN", "message": f"SKILL.md has {len(lines)} lines (> 350 cap)."})
 
-    fm_valid, fm_msg, _meta = audit_frontmatter(content, skill_folder.name)
+    fm_valid, fm_msg, meta = audit_frontmatter(content, skill_folder.name)
     if not fm_valid:
         result["violations"].append({"rule": "INVALID-FRONTMATTER", "message": fm_msg})
 
@@ -153,6 +190,13 @@ def audit_single_skill(skill_folder: Path, strict_depth: bool = False) -> Dict[s
     result["violations"].extend(audit_boilerplate_repetition(content))
 
     skill_md_tokens = estimate_tokens(content)
+    if check_token_budget:
+        desc_len = len(meta.get("description", ""))
+        if desc_len > MAX_DESC_CHARS:
+            result["violations"].append({"rule": "TIER1-DESC-BUDGET", "message": f"description is {desc_len} chars (> {MAX_DESC_CHARS} cap)."})
+        if skill_md_tokens > MAX_SKILL_MD_TOKENS:
+            result["violations"].append({"rule": "TIER2-SKILL-TOKEN-BUDGET", "message": f"SKILL.md is {skill_md_tokens} tok (> {MAX_SKILL_MD_TOKENS} cap)."})
+
     ref_count, ref_tokens, shallow_violations = collect_deferred_docs(skill_folder)
     if strict_depth:
         if ref_count == 0:
@@ -172,12 +216,12 @@ def audit_single_skill(skill_folder: Path, strict_depth: bool = False) -> Dict[s
     return result
 
 
-def audit_all_skills(skills_dir: Path, strict_depth: bool = False) -> List[Dict[str, Any]]:
+def audit_all_skills(skills_dir: Path, strict_depth: bool = False, check_token_budget: bool = False) -> List[Dict[str, Any]]:
     """Audit all skills in skills directory."""
     if not skills_dir.exists():
         return []
     return [
-        audit_single_skill(child, strict_depth=strict_depth)
+        audit_single_skill(child, strict_depth=strict_depth, check_token_budget=check_token_budget)
         for child in sorted(skills_dir.iterdir())
         if child.is_dir() and not child.name.startswith(".")
     ]
@@ -189,6 +233,7 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Audit all skills in the ecosystem")
     parser.add_argument("--benchmark", action="store_true", help="Display token efficiency benchmark metrics")
     parser.add_argument("--strict-depth", action="store_true", help="Enforce reference density >= 100 tokens")
+    parser.add_argument("--check-token-budget", action="store_true", help="Enforce Tier-1/Tier-2 token budgets and dual-harness manifests")
     parser.add_argument("--skills-dir", type=Path, default=SKILLS_DIR, help="Path to skills directory")
 
     args = parser.parse_args()
@@ -200,13 +245,14 @@ def main() -> None:
         if not target.exists():
             print(f"[ERROR] Skill folder '{args.skill}' does not exist in {args.skills_dir}", file=sys.stderr)
             sys.exit(1)
-        reports = [audit_single_skill(target, strict_depth=args.strict_depth)]
+        reports = [audit_single_skill(target, strict_depth=args.strict_depth, check_token_budget=args.check_token_budget)]
     else:
-        reports = audit_all_skills(args.skills_dir, strict_depth=args.strict_depth)
+        reports = audit_all_skills(args.skills_dir, strict_depth=args.strict_depth, check_token_budget=args.check_token_budget)
 
+    harness_violations = audit_dual_harness_and_rules(REPO_ROOT) if args.check_token_budget else []
     total_skills = len(reports)
     passed_skills = sum(1 for r in reports if r["valid"])
-    total_violations = sum(len(r["violations"]) for r in reports)
+    total_violations = sum(len(r["violations"]) for r in reports) + len(harness_violations)
 
     print(f"\n=== DarkNecroStack Quality & Token Linter ({passed_skills}/{total_skills} Passed) ===")
     for r in reports:
@@ -219,6 +265,8 @@ def main() -> None:
         )
         for v in r["violations"]:
             print(f"       ! [{v.get('rule')}] {v.get('message')}")
+    for hv in harness_violations:
+        print(f"[FAIL] HARNESS | ! [{hv['rule']}] {hv['message']}")
 
     if args.benchmark and reports:
         total_md = sum(r["token_benchmark"].get("skill_md_tokens", 0) for r in reports)

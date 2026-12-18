@@ -303,11 +303,36 @@ echo "[58/59] Running testing A/B bucketing, SRM & z-test verification tests..."
 python3 "${REPO_DIR}/skills/testing/tests/test_verify_ab_experiment.py"
 echo ""
 
-# 59. Full Ecosystem Strict Depth & Anti-Boilerplate Lint
-echo "[59/59] Running DarkNecroStack strict-depth & anti-boilerplate linter across all 51 skills..."
-python3 "${REPO_DIR}/scripts/skill_linter.py" --all --strict-depth --benchmark
+# 59. Guard & Dual-Harness PreToolUse Safety Tests
+echo "[59/64] Running /guard freeze & dual-harness hook tests..."
+python3 "${REPO_DIR}/skills/guard/tests/test_freeze_guard.py"
+echo ""
+
+# 60. Engineering Retro Tests
+echo "[60/64] Running /retro git analytics tests..."
+python3 "${REPO_DIR}/skills/retro/tests/test_git_retro.py"
+echo ""
+
+# 61. Karpathy LLM Wiki Tests
+echo "[61/64] Running /llm-wiki init, reindex & lint tests..."
+python3 "${REPO_DIR}/skills/llm-wiki/tests/test_wiki_manager.py"
+echo ""
+
+# 62. Context Engineering Output Compressor Tests
+echo "[62/64] Running /context-engineering compact_output tests..."
+python3 "${REPO_DIR}/skills/context-engineering/tests/test_compact_output.py"
+echo ""
+
+# 63. SDD + Ralph Spec Loop Tests
+echo "[63/64] Running /spec-loop bounded runner tests..."
+python3 "${REPO_DIR}/skills/spec-loop/tests/test_spec_loop_runner.py"
+echo ""
+
+# 64. Full Ecosystem Strict Depth, Token Budget & Dual-Harness Lint
+echo "[64/64] Running DarkNecroStack strict-depth, token-budget & dual-harness linter across all 59 skills..."
+python3 "${REPO_DIR}/scripts/skill_linter.py" --all --strict-depth --check-token-budget --benchmark
 echo ""
 
 echo "=========================================================="
-echo "[SUCCESS] ALL 59 DARKNECROSTACK VERIFICATION SUITES PASSED!"
+echo "[SUCCESS] ALL 64 DARKNECROSTACK v2 VERIFICATION SUITES PASSED!"
 echo "=========================================================="
