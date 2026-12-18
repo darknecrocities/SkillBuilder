@@ -1,6 +1,7 @@
 ---
 name: arena
-description: Multi-candidate exploration and trait-grafting protocol (/arena). Generates 2-3 genuinely distinct designs or prototypes, scores them on an explicit rubric, and grafts winning traits cleanly.
+description: Multi-candidate exploration (/arena). Generate 2-3 distinct prototypes, score on a rubric, and graft winning traits.
+disable-model-invocation: true
 ---
 
 # Arena: Parallel Candidate Exploration & Grafting (`/arena`)

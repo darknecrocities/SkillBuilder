@@ -1,6 +1,6 @@
 ---
 name: ai-integration
-description: Universal cross-project integration layer for Computer Vision, VLM, Local LLM, and Cloud Gemini via a provider-agnostic ModelGateway, CV-before-VLM cost cascade, SSE AbortController streaming, and privacy-consent fallback gates.
+description: Cross-project AI gateway for CV, VLM, Local LLM, and Cloud Gemini with CV-before-VLM cascades and privacy-consent gates.
 ---
 
 # Universal AI, CV, VLM & Local LLM Integration (`/ai-integration`)

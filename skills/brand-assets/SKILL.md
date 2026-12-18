@@ -1,6 +1,6 @@
 ---
 name: brand-assets
-description: Production app logos, continuous Apple squircles, Android adaptive icons, dark/light favicons, anti-slop editorial illustrations, OG social cards, and SVG/AVIF resource pipelines.
+description: Production app logos, Apple continuous squircles, Android adaptive icons, dark/light favicons, and editorial OG assets.
 ---
 
 # Brand Assets, App Logos & Editorial Illustration (`/brand-assets`, `/app-assets`)

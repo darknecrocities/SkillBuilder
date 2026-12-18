@@ -1,6 +1,6 @@
 ---
 name: local-llm
-description: Local LLM architecture, quantized inference (GGUF Q4_K_M/Q8_0), Ollama, llama.cpp, Apple Silicon MLX, vLLM, SGLang, WebLLM/Transformers.js, KV-cache tuning, GBNF structured grammars, in-process local RAG, and 3-tier hybrid routing.
+description: Local LLM inference (GGUF, Ollama, llama.cpp, MLX, vLLM, WebLLM), KV-cache tuning, GBNF grammars, and hybrid routing.
 ---
 
 # Local LLM & Edge Inference (`/local-llm`)

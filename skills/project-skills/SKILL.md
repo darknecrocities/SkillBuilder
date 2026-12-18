@@ -1,6 +1,7 @@
 ---
 name: project-skills
-description: Autonomous Project Skill Synthesis Protocol (SSP). Introspects repository dependencies, conventions, and architecture to mint persistent, tailored domain skills in .agents/skills/<project-skill>/SKILL.md.
+description: Project Skill Synthesis Protocol (SSP). Introspect repo conventions to mint persistent project skills in .agents/skills/.
+disable-model-invocation: true
 ---
 
 # Autonomous Project Skill Synthesis & Minting Engine (`/project-skills`)

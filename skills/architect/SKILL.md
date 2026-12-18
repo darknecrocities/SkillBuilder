@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Interface-first design and shape sketching skill (/architect). Locks types, schemas, state machines, UI layout trees, and file boundaries before implementation.
+description: Interface-first design (/architect). Lock data shapes, types, state machines, and file boundaries before writing logic.
 ---
 
 # Interface-First Architecture (`/architect`)

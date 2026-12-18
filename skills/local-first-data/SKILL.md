@@ -1,6 +1,6 @@
 ---
 name: local-first-data
-description: Architect local-first browser/desktop storage (IndexedDB, OPFS, SQLite WAL), public-vs-private vendored data boundaries, zero-fabrication completeness markers (PARTIAL/NEEDS_RESEARCH), and offline privacy invariants.
+description: Local-first storage (IndexedDB, OPFS, SQLite WAL), public/private data boundaries, and PARTIAL/NEEDS_RESEARCH markers.
 ---
 
 # Local-First Storage & Public-Private Data Boundaries (`/local-first-data`)

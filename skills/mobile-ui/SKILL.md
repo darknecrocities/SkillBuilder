@@ -1,6 +1,6 @@
 ---
 name: mobile-ui
-description: Native mobile UI/UX craftsmanship, responsive adaptive layouts (iOS horizontalSizeClass, Android WindowSizeClass, foldables), kinetic spring motion, and tactile engineering for SwiftUI, Jetpack Compose, React Native, and Flutter.
+description: Native mobile UI/UX: adaptive layouts (iOS/Android/foldables), kinetic springs, and tactile craft for SwiftUI/Compose/Flutter.
 ---
 
 # Mobile UI/UX, Responsive Layouts & Native Motion (`/mobile-ui`)

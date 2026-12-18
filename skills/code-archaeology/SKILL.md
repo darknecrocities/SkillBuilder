@@ -1,6 +1,7 @@
 ---
 name: code-archaeology
-description: Subsystem comprehension and historical intent analysis (/how and /why) before editing code. Maps runtime execution, ownership boundaries, load-bearing quirks, and blast radius.
+description: Subsystem comprehension (/how, /why) before editing. Map runtime flow, ownership boundaries, quirks, and blast radius.
+allowed-tools: Read Glob Grep
 ---
 
 # Code Archaeology (`/code-archaeology`, `/how`, `/why`)

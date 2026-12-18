@@ -1,6 +1,7 @@
 ---
 name: interrogate
-description: Adversarial pre-ship code review and surgical diff unslop protocol (/interrogate, /unslop, /deslop). Audits correctness, security, concurrency, leaks, and strips AI bloat before commit.
+description: Adversarial pre-ship code review & surgical diff unslop (/interrogate, /unslop). Audits bugs, leaks, security, and bloat.
+allowed-tools: Read Glob Grep
 ---
 
 # Interrogate & Unslop (`/interrogate`, `/unslop`, `/deslop`)

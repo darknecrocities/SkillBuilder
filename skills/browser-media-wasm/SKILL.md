@@ -1,6 +1,6 @@
 ---
 name: browser-media-wasm
-description: Engineer leak-free browser media, Canvas/OffscreenCanvas, WebAudio, PDF, QR, and WebAssembly pipelines using Web Worker offloading, magic-byte validation, and deterministic ObjectURL cleanup.
+description: Leak-free browser media, Canvas/OffscreenCanvas, WebAudio, PDF, QR, and WASM pipelines with deterministic cleanup.
 ---
 
 # Browser Media, Canvas & WebAssembly Offloading (`/browser-media-wasm`)

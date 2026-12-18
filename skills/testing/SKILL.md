@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Test-Driven Development (TDD), Vitest, Jest, Playwright E2E with accessible locators, MSW contract tests, mutation testing, and controlled A/B testing with deterministic hash bucketing and SRM statistical verification.
+description: TDD, Vitest/Jest, Playwright E2E with ARIA locators, MSW contract tests, Eval-Driven Development (EDD), and A/B SRM checks.
 ---
 
 # Testing Discipline, E2E & A/B Experimentation (`/testing`)
@@ -47,3 +47,6 @@ flowchart LR
 python3 skills/testing/scripts/verify_testing_hygiene.py --path . --strict
 python3 skills/testing/scripts/verify_ab_experiment.py --path . --srm 5000 4980 --ztest 5000 500 4980 575 --strict
 ```
+
+## 2026 Extension Reference
+- See [references/eval-driven-development.md](references/eval-driven-development.md) for 2026 workflow guidance.

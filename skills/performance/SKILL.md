@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Performance profiling and optimization skill. Audits Core Web Vitals (LCP, CLS, INP), N+1 queries, bundle budgets, and memory leaks.
+description: Performance profiling & optimization: Core Web Vitals (LCP, CLS, INP), N+1 query fixes, bundle budgets, and leak audits.
 ---
 
 # Performance Profiling & Optimization (`/performance`)
@@ -100,14 +100,5 @@ export function useDebounce<T>(value: T, delayMs: number = 300): T {
 
 ---
 
-## 5. Performance Budget Auditor CLI
-
-Scan your repository for bundle size violations, missing media dimensions, and N+1 query patterns:
-```bash
-python3 skills/performance/scripts/audit_performance_budgets.py --path .
-```
-Audits:
-- Presence of explicit dimensions or aspect ratios on image/video tags.
-- Nested loop database queries in backend controllers.
-- Unbounded in-memory collections without eviction policies.
-- Client bundles exceeding size budgets.
+## Extended Reference (Progressive Disclosure — Tier 3)
+- Full checklists, schemas, and deep examples live in [references/extended-guide.md](references/extended-guide.md) (load on demand).

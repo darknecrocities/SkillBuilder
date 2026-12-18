@@ -1,6 +1,6 @@
 ---
 name: 3d
-description: Interactive 3D WebGL, Three.js, and React Three Fiber (R3F) engineering skill. Enforces 60fps budgets, PBR materials, Draco compression, and studio lighting.
+description: Interactive 3D WebGL, Three.js, and React Three Fiber (R3F) enforcing 60fps budgets, PBR materials, and Draco compression.
 ---
 
 # Interactive 3D WebGL & Three.js Engineering (`/3d`)
@@ -71,55 +71,5 @@ Unclamped Retina displays (3.0x - 4.0x DPR) render 9x to 16x more fragments, cau
 
 ---
 
-## 2. Asset Pipeline & Draco Compression
-
-| Asset Type | Prohibited Anti-Pattern | Mandatory Production Standard |
-| :--- | :--- | :--- |
-| **3D Models** | Uncompressed raw `.obj` or `.gltf` (> 20MB). | Binary `.glb` with Draco compression (< 5MB initial payload). |
-| **Textures** | Uncompressed 4K `.png` (> 10MB each). | Compressed `.ktx2` / Basis Universal or downsampled 1024x1024 WebP textures. |
-| **Draw Calls** | Hundreds of separate meshes with distinct materials. | Merged geometries, `InstancedMesh`, and texture atlasing (< 50 draw calls). |
-| **Render Loop** | Creating new vectors or materials inside `tick()`. | Pre-allocated mutable vectors (`THREE.Vector3`) mutated in-place. |
-
-### Draco GLTF Loader Configuration
-```typescript
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-
-const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
-
-const gltfLoader = new GLTFLoader();
-gltfLoader.setDRACOLoader(dracoLoader);
-```
-
----
-
-## 3. Lifecycle Memory Cleanup & Context Recovery
-
-Every 3D component must dispose of GPU resources on unmount to prevent memory leaks:
-```typescript
-useEffect(() => {
-  return () => {
-    scene.traverse((object) => {
-      if (object instanceof THREE.Mesh) {
-        object.geometry.dispose();
-        if (Array.isArray(object.material)) {
-          object.material.forEach((mat) => mat.dispose());
-        } else if (object.material) {
-          object.material.dispose();
-        }
-      }
-    });
-    renderer.dispose();
-  };
-}, []);
-```
-
----
-
-## 4. 3D Performance Auditor CLI
-
-Audit your 3D components for render loop memory allocations and missing DPR limits:
-```bash
-python3 skills/3d/scripts/verify_3d_performance.py --path .
-```
+## Extended Reference (Progressive Disclosure — Tier 3)
+- Full checklists, schemas, and deep examples live in [references/extended-guide.md](references/extended-guide.md) (load on demand).

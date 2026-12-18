@@ -1,6 +1,6 @@
 ---
 name: 2d-mascot-motion
-description: Engineer non-AI-slop 2D vector mascots and interactive character rigs using Rive (.riv) state machines, Lottie (.lottie), and rigged mathematical SVGs with pointer tracking and reduced-motion fallbacks.
+description: 2D vector mascots & character rigs via Rive (.riv) state machines, Lottie, or <35-node SVGs with reduced-motion fallbacks.
 ---
 
 # 2D Mascot Design & Vector Motion Engineering (`/2d-mascot-motion`, `/rive-mascot`)

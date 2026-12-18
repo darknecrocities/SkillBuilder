@@ -1,6 +1,6 @@
 ---
 name: computer-vision
-description: Production Computer Vision pipelines (OpenCV, YOLO, ONNX Runtime, TensorRT, CoreML, MediaPipe, SAM2, ByteTrack, OCR) with bounded frame buffers, EXIF/letterbox hygiene, and deterministic GPU/session disposal.
+description: Production CV pipelines (OpenCV, YOLO, ONNX, TensorRT, CoreML, MediaPipe, OCR) with bounded queues and GPU cleanup.
 ---
 
 # Computer Vision Engineering (`/computer-vision`)

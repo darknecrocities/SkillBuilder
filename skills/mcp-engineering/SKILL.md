@@ -1,6 +1,6 @@
 ---
 name: mcp-engineering
-description: Build and harden Model Context Protocol (MCP) servers, transports (stdio, SSE, Streamable HTTP), Zod/JSON Schema tool contracts, workspace path-traversal sandboxing, and bounded process execution.
+description: Build & harden MCP servers (stdio, SSE, Streamable HTTP) with strict schemas, realpath path sandboxing, and timeouts.
 ---
 
 # MCP Server & Tool Engineering (`/mcp-engineering`)

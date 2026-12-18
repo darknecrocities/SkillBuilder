@@ -1,6 +1,6 @@
 ---
 name: i18n
-description: Multi-locale internationalization architecture, ICU MessageFormat, RTL bidirectional layout mirroring, and cultural localization.
+description: Multi-locale internationalization: ICU MessageFormat, RTL layout mirroring, locale formatting, and cultural localization.
 ---
 
 # Internationalization, RTL Mirroring & Cultural Localization (`/i18n`)
@@ -94,15 +94,5 @@ export function OrderSummary({ itemCount, totalAmount, currency }: OrderSummaryP
 
 ---
 
-## 4. Internationalization Hygiene Verification CLI
-
-Audit your repository for hardcoded UI strings and non-logical physical CSS properties:
-
-```bash
-python3 skills/i18n/scripts/verify_i18n_hygiene.py --path . --strict
-```
-
-Audited Rules:
-- `I18N-HARDCODED-UI-STRING`: Flags raw natural language text literals rendered inside JSX tags.
-- `I18N-PHYSICAL-CSS-DIRECTION`: Flags `margin-left`, `padding-right`, or `text-align: left` in bidirectional code.
-- `I18N-TERNARY-PLURALIZATION`: Flags ternary string concatenations instead of ICU plurals.
+## Extended Reference (Progressive Disclosure — Tier 3)
+- Full checklists, schemas, and deep examples live in [references/extended-guide.md](references/extended-guide.md) (load on demand).

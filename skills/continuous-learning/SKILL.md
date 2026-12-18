@@ -1,6 +1,6 @@
 ---
 name: continuous-learning
-description: Continuous conversational learning protocol (CLP) skill. Persists user corrections and project conventions to .agents/learned_conventions.md to prevent repeating mistakes.
+description: Continuous Conversational Learning (CLP). Persist user corrections and project invariants to .agents/learned_conventions.md.
 ---
 
 # Continuous Conversational Learning (`/continuous-learning`)

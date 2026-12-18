@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Observability and telemetry engineering skill. Enforces OpenTelemetry distributed tracing, structured JSON logging with correlation IDs, and health probes.
+description: Observability & telemetry: OpenTelemetry distributed tracing, structured JSON logs with correlation IDs, and health probes.
 ---
 
 # Observability & Distributed Telemetry (`/observability`)

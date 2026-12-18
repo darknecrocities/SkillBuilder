@@ -1,6 +1,6 @@
 ---
 name: prove-it-works
-description: Mandatory runtime verification and evidence protocol (/prove-it-works, /prove, /show-me-your-work). Bans "it compiles" completions, requires bug repro-first, enforces benchmark Explain-the-Number checks, and mandates honest unverified disclosure.
+description: Mandatory runtime proof (/prove-it-works). Bans 'it compiles' claims, requires repro-first, and [measured] evidence labels.
 ---
 
 # Prove It Works (`/prove-it-works`, `/prove`, `/show-me-your-work`)

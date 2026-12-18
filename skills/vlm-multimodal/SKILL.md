@@ -1,6 +1,6 @@
 ---
 name: vlm-multimodal
-description: Vision-Language Models (Qwen2.5-VL, Gemma 3, Llama-3.2-Vision, Florence-2, mlx-vlm, llama.cpp mmproj, Ollama vision, Gemini multimodal) with visual token budgeting, video keyframe sampling, structured grounding, and multimodal RAG.
+description: Vision-Language Models (Qwen2.5-VL, Gemma 3, Florence-2, Gemini) with visual token budgets, keyframe sampling, and grounding.
 ---
 
 # VLM & Multimodal Intelligence (`/vlm-multimodal`)
